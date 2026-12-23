@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챕터 1 — 대학본부를 지켜라</title>
+<style>
+  :root { --navy: #0c1d3f; --panel: rgba(9, 20, 44, 0.82); --line: rgba(140, 180, 255, 0.28); --gold: #ffd75a; --text: #eef3ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1626; color: var(--text);
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; user-select: none; -webkit-user-select: none; }
+  #game, #overlay { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #overlay { pointer-events: none; }
+  body.attack #game { cursor: crosshair; }
+  body.placing #game { cursor: cell; }
+  body.padhover #game { cursor: pointer; }
+  body.herosel #game { cursor: crosshair; }
+  body.herohover #game { cursor: pointer; }
+  body.panning #game { cursor: grabbing; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(6px); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+  button { font-family: inherit; color: var(--text); cursor: pointer; }
+
+  #top { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); padding: 8px 18px; text-align: center; min-width: 300px; }
+  #wave-label { font-size: 19px; font-weight: 800; letter-spacing: 0.5px; }
+  #wave-sub { font-size: 13px; opacity: 0.85; margin-top: 2px; min-height: 17px; }
+  #btn-next { margin-top: 6px; padding: 6px 16px; font-size: 14px; font-weight: 800; border-radius: 8px; border: 0; background: linear-gradient(#ffdf6b, #f2b62a); color: #3a2600; display: none; }
+  #btn-next:hover { filter: brightness(1.1); }
+
+  #left { position: fixed; top: 12px; left: 12px; padding: 10px 14px; width: 232px; }
+  #left .row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  #left .row + .row { margin-top: 8px; }
+  .meter { flex: 1; height: 14px; border-radius: 7px; background: rgba(0, 0, 0, 0.5); overflow: hidden; position: relative; }
+  .meter > i { display: block; height: 100%; background: linear-gradient(#6fb3ff, #2f6fe0); transition: width 0.2s; }
+  .meter > span { position: absolute; inset: 0; font-size: 11px; line-height: 14px; text-align: center; font-weight: 800; }
+  #hq.flash .meter { box-shadow: 0 0 0 2px #ff4040; }
+  #hq.flash .meter > i { background: #ff5a5a; }
+  #gold { color: var(--gold); font-size: 18px; font-weight: 800; }
+
+  #right { position: fixed; top: 12px; right: 12px; display: flex; gap: 6px; }
+  #right button { width: 44px; height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); font-size: 15px; font-weight: 800; }
+  #right #btn-speed { width: 62px; font-size: 13px; }
+  #right button:hover, #right button.on { background: rgba(60, 100, 190, 0.85); }
+
+  #bottom { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; gap: 10px; padding: 10px 12px; }
+  #hero { width: 210px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  #hero { cursor: pointer; border-radius: 8px; }
+  #hero.on { box-shadow: 0 0 0 2px #7dffb0; }
+  #hero .name { font-weight: 800; font-size: 15px; }
+  #hero .meter { height: 18px; border-radius: 9px; flex: none; }
+  #hero .meter > i { background: linear-gradient(#73ef95, #23b455); }
+  #hero .meter > span { line-height: 18px; font-size: 12px; }
+  #hero .hint { font-size: 11px; opacity: 0.7; }
+  .sep { width: 1px; background: var(--line); }
+  .sk, .tw { position: relative; width: 70px; height: 76px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.18); background: linear-gradient(#24427f, #142a57); overflow: hidden; padding: 0; }
+  .sk .ico, .tw .ico { display: block; font-size: 28px; line-height: 1; margin-top: 12px; }
+  .sk .nm, .tw .nm { display: block; font-size: 10.5px; font-weight: 700; margin-top: 5px; white-space: nowrap; }
+  .key { position: absolute; top: 3px; left: 5px; font-size: 11px; font-weight: 800; background: rgba(0, 0, 0, 0.55); border-radius: 4px; padding: 0 5px; z-index: 2; }
+  .sk .cd { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.72); height: 0; z-index: 1; }
+  .sk .cdt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; z-index: 2; text-shadow: 0 1px 3px #000; }
+  .sk.ready { border-color: #7fb5ff; }
+  .sk.active, .tw.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(255, 215, 90, 0.7); }
+  .tw { width: 80px; }
+  .tw .nm { font-size: 11.5px; }
+  .tw .cost { display: block; font-size: 11.5px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+  .tw.poor { filter: grayscale(0.8) brightness(0.7); }
+  .tw:hover, .sk:hover { filter: brightness(1.15); }
+  #skills, #towers { display: flex; gap: 6px; }
+
+  #mini-wrap { position: fixed; right: 12px; bottom: 12px; padding: 6px; line-height: 0; }
+  #minimap { border-radius: 6px; cursor: pointer; image-rendering: pixelated; }
+  #tower-panel { position: fixed; right: 12px; bottom: 240px; width: 236px; padding: 12px; display: none; }
+  #tp-name { font-size: 16px; font-weight: 800; }
+  #tp-level { color: var(--gold); font-size: 15px; margin: 2px 0 6px; }
+  #tp-stats { font-size: 12.5px; opacity: 0.9; line-height: 1.5; }
+  #tower-panel .btns { display: flex; gap: 6px; margin-top: 10px; }
+  #tower-panel button { flex: 1; padding: 7px 4px; border-radius: 8px; border: 0; font-weight: 800; font-size: 13px; }
+  #tp-up { background: linear-gradient(#ffdf6b, #f2b62a); color: #3a2600; }
+  #tp-up:disabled { filter: grayscale(1) brightness(0.7); cursor: default; }
+  #tp-sell { background: #51607f; }
+  #tp-build { display: none; flex-direction: column; gap: 6px; margin-top: 10px; }
+  #tower-panel.pad .btns { display: none; }
+  #tower-panel.pad #tp-build { display: flex; }
+  #tp-build button { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; background: linear-gradient(#24427f, #142a57); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  #tp-build button .ico { font-size: 18px; }
+  #tp-build button .cost { margin-left: auto; color: var(--gold); font-size: 12px; }
+  #tp-build button:disabled { filter: grayscale(0.8) brightness(0.65); cursor: default; }
+  #tp-build button:not(:disabled):hover { filter: brightness(1.2); }
+
+  #banner { position: fixed; top: 108px; left: 50%; transform: translate(-50%, -8px); padding: 10px 26px; border-radius: 10px; font-size: 18px; font-weight: 800; opacity: 0; transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none; background: rgba(9, 20, 44, 0.88); border: 1px solid var(--line); white-space: nowrap; text-shadow: 0 1px 2px #000; }
+  #banner.show { opacity: 1; transform: translate(-50%, 0); }
+  #banner.warn { background: rgba(120, 20, 20, 0.9); border-color: #ff8a8a; }
+  #banner.good { background: rgba(20, 90, 50, 0.9); border-color: #8affb5; }
+  #banner.boss { background: rgba(90, 20, 110, 0.92); border-color: #e59bff; font-size: 22px; }
+  #tip { position: fixed; width: 290px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; display: none; pointer-events: none; z-index: 20; }
+  #tip i { opacity: 0.7; font-style: normal; font-size: 11.5px; }
+
+  .cover { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(4, 10, 24, 0.62); z-index: 30; }
+  .card { width: min(640px, 92vw); padding: 28px 34px; text-align: center; }
+  .card h1 { margin: 0 0 4px; font-size: 34px; letter-spacing: -0.5px; }
+  .card h1 small { display: block; font-size: 15px; font-weight: 700; color: #9fc4ff; margin-bottom: 6px; letter-spacing: 2px; }
+  .card p { margin: 10px 0; line-height: 1.65; font-size: 14.5px; opacity: 0.92; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; text-align: left; margin: 16px auto; width: fit-content; font-size: 13.5px; }
+  .keys b { background: rgba(255, 255, 255, 0.14); border-radius: 5px; padding: 1px 8px; text-align: center; white-space: nowrap; }
+  .big { margin-top: 10px; padding: 12px 44px; font-size: 19px; font-weight: 800; border-radius: 12px; border: 0; background: linear-gradient(#ffdf6b, #f2b62a); color: #3a2600; }
+  .big:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  #end-title.win { color: #8affb5; } #end-title.lose { color: #ff9a9a; }
+  #loading { display: flex; background: #0a1626; flex-direction: column; gap: 14px; font-size: 17px; font-weight: 700; }
+  #loading .sub { font-size: 13px; opacity: 0.7; font-weight: 400; max-width: 520px; text-align: center; line-height: 1.6; }
+  #paused { font-size: 34px; font-weight: 800; pointer-events: none; }
+  /* 좁은 창에서는 아래 막대를 줄이고 작은 지도를 그 위로 올림 */
+  @media (max-width: 1180px) { #mini-wrap { bottom: 118px; } #tower-panel { bottom: 346px; } }
+  @media (max-width: 1060px) { #bottom { transform: translateX(-50%) scale(0.84); transform-origin: bottom center; } }
+  @media (max-width: 860px) { #bottom { transform: translateX(-50%) scale(0.82); transform-origin: bottom center; } #mini-wrap { bottom: 100px; transform: scale(0.8); transform-origin: bottom right; }
+    #top { min-width: 240px; top: 64px; } #banner { top: 160px; font-size: 15px; white-space: normal; text-align: center; width: 86vw; } }
+  @media (max-width: 760px) { #bottom { transform: translateX(-50%) scale(0.7); } }
+  @media (max-width: 640px) { #bottom { transform: translateX(-50%) scale(0.6); } }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<canvas id="overlay"></canvas>
+
+<div id="top" class="panel"><div id="wave-label">웨이브 1 / 10</div><div id="wave-sub"></div><button id="btn-next">다음 웨이브 시작 (Space)</button></div>
+<div id="left" class="panel">
+  <div class="row" id="hq"><span>🏛 본부</span><div class="meter"><i id="hq-fill" style="width:100%"></i><span id="hq-text"></span></div></div>
+  <div class="row"><span>💰 코인</span><span id="gold">0</span></div>
+</div>
+<div id="right"><button id="btn-speed" title="빠르게 (F)">1배속</button><button id="btn-pause" title="일시정지 (P)">⏸</button><button id="btn-mute" title="소리 (M)">🔊</button></div>
+
+<div id="bottom" class="panel">
+  <div id="hero"><div class="name">🐻 크눙이</div><div class="meter"><i id="p-hp-fill" style="width:100%"></i><span id="p-hp-text"></span></div><div class="hint">크눙이 클릭 → 갈 곳 클릭 · C: 크눙이 보기</div></div>
+  <div class="sep"></div>
+  <div id="skills">
+    <button class="sk" id="sk-q"><span class="key">Q</span><span class="ico">🙋</span><span class="nm">도와줘!</span><span class="cd"></span><span class="cdt"></span></button>
+    <button class="sk" id="sk-w"><span class="key">W</span><span class="ico">⚡</span><span class="nm">벼락치기</span><span class="cd"></span><span class="cdt"></span></button>
+  </div>
+  <div class="sep"></div>
+  <div id="towers"></div>
+</div>
+<div id="tower-panel" class="panel"><div id="tp-name"></div><div id="tp-level"></div><div id="tp-stats"></div><div class="btns"><button id="tp-up"></button><button id="tp-sell"></button></div><div id="tp-build"></div></div>
+<div id="mini-wrap" class="panel"><canvas id="minimap"></canvas></div>
+<div id="banner"></div>
+<div id="tip" class="panel"></div>
+
+<div id="paused" class="cover">일시정지 (P)</div>
+<div id="menu" class="cover"><div class="card panel">
+  <h1><small>CHAPTER 1</small>대학본부를 지켜라</h1>
+  <p>금강에서 올라온 물의 무리가 캠퍼스를 덮쳤습니다. <b>대학본부</b> 둘레에 결계를 쳤지만, 결계의 틈으로 적들이 밀려 들어옵니다.<br>크눙이가 되어 책을 던지고, 단과대 학우들의 임시 진지를 세워 10번의 웨이브를 막아내세요.</p>
+  <div class="keys">
+    <b>크눙이 클릭</b><span>크눙이 고르기 → 땅 클릭 = 이동 / 적 클릭 = 공격 (가만히 있으면 가까운 적을 자동 공격)</span>
+    <b>화면 이동</b><span>땅 끌기 · 방향키 · 마우스를 화면 가장자리로 · 작은 지도 클릭 (<b>C</b> 크눙이 보기)</span>
+    <b>Q</b><span>학우들아, 도와줘! — 크눙이 곁으로 학우 3명을 불러 함께 싸움</span>
+    <b>W</b><span>벼락치기 — 크눙이 둘레의 모든 적에게 벼락 (광역 피해 + 기절)</span>
+    <b>1 ~ 5</b><span>진지 고르기 (사범대 · 인사대 · 자과대 · 예대 · 간보대) → 동그란 건설 자리를 왼쪽 클릭 (빈 자리를 먼저 눌러 골라도 됨) · 진지 클릭 → 강화(최대 5레벨)/철거</span>
+    <b>Space</b><span>다음 웨이브 바로 시작 · <b>F</b> 2배속 · <b>P</b> 일시정지 · 휠 확대/축소</span>
+  </div>
+  <button class="big" id="btn-start">게임 시작</button>
+</div></div>
+<div id="end" class="cover"><div class="card panel"><h1 id="end-title"></h1><p id="end-text"></p><button class="big" id="btn-again">다시 하기</button></div></div>
+<div id="loading" class="cover"><div>지형을 불러오는 중…</div><div class="sub" id="load-sub">공주대 신관캠퍼스 대학본부 주변 지형을 펼치고 있어요.</div></div>
+
+<script src="js/link.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+<script src="assets/map_data.js"></script>
+<script src="assets/map_data2.js"></script>
+<script src="../common/camps_models.js"></script>
+<script src="../common/camps.js"></script>
+<script src="../common/foes_models.js"></script>
+<script src="../common/foes.js"></script>
+<script src="../common/skills.js"></script>
+<script src="../common/settings.js"></script>
+<script src="../common/touch.js"></script>
+<script src="../common/music.js"></script>
+<script src="../common/talk.js"></script>
+<script src="../common/show.js"></script>
+<script src="../common/event.js"></script>
+<script src="../common/stage.js"></script>
+<script src="../common/red.js"></script>
+<script src="../common/knung_portal_models.js"></script>
+<script src="../common/knung_portal.js"></script>
+<script>
+  // three.js 를 인터넷에서 못 받으면 안내를 띄움
+  window.KNU_LOADFAIL = function (why) {
+    var L = document.getElementById('loading'), s = document.getElementById('load-sub');
+    if (!L || !s || L.style.display === 'none') return;
+    L.firstElementChild.textContent = '😢 게임을 불러오지 못했어요';
+    s.innerHTML = '인터넷 연결을 확인하고 다시 불러와 주세요.<br>게임에 필요한 파일(three.js)을 인터넷에서 받아 옵니다.<br><span style="opacity:.6;font-size:12px"></span>';
+    s.lastElementChild.textContent = '(' + why + ')';
+    if (document.getElementById('load-btns')) return;
+    var b = document.createElement('div'); b.id = 'load-btns'; b.style.cssText = 'display:flex;gap:10px;margin-top:4px';
+    b.innerHTML = '<button class="big" style="margin:0;padding:10px 30px;font-size:16px">🔄 다시 불러오기</button><button style="padding:10px 22px;font-size:15px;font-weight:700;border-radius:12px;border:1px solid rgba(160,190,255,.45);background:rgba(255,255,255,.08);color:#fff">🏠 홈으로</button>';
+    b.firstChild.onclick = function () { location.reload(); };
+    b.lastChild.onclick = function () { location.href = encodeURI('../../home/index.html'); };
+    L.appendChild(b);
+  };
+  window.addEventListener('error', function (e) { window.KNU_LOADFAIL(e.message || '파일을 찾을 수 없음'); }, true);
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  window.THREE = THREE; window.GLTFLoader = GLTFLoader;
+  const files = ['js/config.js', 'js/world.js', 'js/models.js', 'js/fx.js', 'js/entities.js', 'js/game.js'];
+  for (const f of files) {
+    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = f + '?v=' + Date.now();   /* 고친 내용이 바로 반영되게 (브라우저 캐시 피하기) */ s.onload = res; s.onerror = () => rej(new Error(f + ' 을(를) 읽지 못함')); document.head.appendChild(s); });
+  }
+  try { await window.KNU_CAMPS.load(THREE, GLTFLoader); await window.KNU_FOES.load(THREE, GLTFLoader); await window.KNU_KP.load(THREE, GLTFLoader); await window.CH1.start(); }
+  catch (err) { console.error(err); window.KNU_LOADFAIL('오류: ' + err.message); }
+</script>
+</body>
+</html>

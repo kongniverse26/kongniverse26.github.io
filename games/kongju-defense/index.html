@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1a0605">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="공주대 디펜스">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>공주대 디펜스 — 곰주 이야기 (데모)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a0605; }
+  html, body { touch-action: none; overscroll-behavior: none; }
+  #frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #1a0605; }
+  /* 휴대폰을 세로로 들고 있으면 게임을 가로로 돌려서 보여 줌 (아래 turn) — 그때 잠깐 뜨는 안내 */
+  #turnmsg { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); z-index: 5; padding: 10px 18px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    font: 800 14px/1.3 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #fff; background: rgba(10, 4, 3, 0.86); border: 1px solid rgba(255, 215, 90, 0.5); opacity: 0; transition: opacity 0.4s; }
+  #turnmsg.show { opacity: 1; }
+</style>
+</head>
+<body>
+<!--
+  게임 틀 — 홈화면 · 챕터 · 시네마를 이 안에서 갈아 끼움.
+  브라우저는 다른 페이지로 넘어가면 전체 화면을 풀어 버리는데, 이 틀은 바뀌지 않으므로 전체 화면이 끝까지 유지됨.
+  home/index.html 을 바로 열어도 이 틀로 넘어옴. 전체 화면을 켜고 끄는 것은 ../chapter/common/settings.js 가 이 틀에 부탁함.
+-->
+<iframe id="frame" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div id="turnmsg">📱 휴대폰을 가로로 눕혀서 해 주세요</div>
+<script>
+(function () {
+  'use strict';
+  var frame = document.getElementById('frame'), d = document.documentElement;
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function full(on) {
+    var p = null;
+    try {
+      if (on && !isFull()) p = (d.requestFullscreen || d.webkitRequestFullscreen).call(d);
+      else if (!on && isFull()) p = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } catch (e) {}
+    if (p && p.then) p.then(function () { if (on) lockLand(); }, function () {}); else if (on) setTimeout(lockLand, 300);
+  }
+  // 휴대폰 조작이면 전체 화면이 될 때 화면을 가로로 고정 (안드로이드 크롬. 못 하는 브라우저는 그냥 넘어감)
+  function lockLand() { try { if (mode() === 'phone' && screen.orientation && screen.orientation.lock) { var q = screen.orientation.lock('landscape'); if (q && q.catch) q.catch(function () {}); } } catch (e) {} }
+  // ---------------- 조작 방식 (컴퓨터 / 휴대폰) — ../chapter/common/settings.js 와 같은 값을 봄
+  var MODEKEY = 'kongju_demo_mode';
+  var mq = /[?&]mode=(phone|pc)(&|$)/.exec(location.search);   // 사이트에서 '휴대폰으로 하기 / 컴퓨터로 하기'를 눌러 들어온 경우
+  if (mq) { try { localStorage.setItem(MODEKEY, mq[1]); } catch (e) {} }
+  function autoPhone() { try { return /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) || window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches; } catch (e) { return false; } }
+  function mode() { var m = null; try { m = localStorage.getItem(MODEKEY); } catch (e) {} return m === 'phone' || m === 'pc' ? m : autoPhone() ? 'phone' : 'pc'; }
+  // 휴대폰 조작인데 화면이 세로면: 게임을 90도 돌려서 가로로 보여 줌 (화면 회전을 잠가 둔 휴대폰에서도 가로로 할 수 있게)
+  var turned = false, msgT = 0;
+  function turn() {
+    var w = window.innerWidth, h = window.innerHeight, on = mode() === 'phone' && h > w * 1.05;
+    frame.style.cssText = on ? 'inset:auto;top:0;left:' + w + 'px;width:' + h + 'px;height:' + w + 'px;transform:rotate(90deg);transform-origin:0 0' : '';
+    if (on && !turned) { var m = document.getElementById('turnmsg'); m.classList.add('show'); clearTimeout(msgT); msgT = setTimeout(function () { m.classList.remove('show'); }, 4200); }
+    if (!on) document.getElementById('turnmsg').classList.remove('show');
+    turned = on;
+  }
+  window.addEventListener('resize', turn);
+  window.addEventListener('orientationchange', function () { setTimeout(turn, 250); });
+  // ---------------- 휴대폰에 설치 (홈 화면에 추가)
+  var canFull = !!(d.requestFullscreen || d.webkitRequestFullscreen), deferred = null;
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isTop = window.top === window.self && location.protocol === 'https:';   // 설치는 https 주소를 바로 열었을 때만 됨
+  function mm(s) { try { return window.matchMedia(s).matches; } catch (e) { return false; } }
+  function standalone() { return mm('(display-mode: standalone)') || (mm('(display-mode: fullscreen)') && !isFull()) || navigator.standalone === true; }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; tell('app'); });
+  window.addEventListener('appinstalled', function () { deferred = null; tell('app'); });
+  // 설치(홈 화면에 추가)는 휴대폰 조작일 때만 켬 — 컴퓨터로 할 때는 설치 없이 웹에서 바로 하는 게임이라, 브라우저가 설치하라고 권하지 않게 함
+  function appOn() {
+    var on = mode() === 'phone', link = document.querySelector('link[rel="manifest"]');
+    if (on && !link) { link = document.createElement('link'); link.rel = 'manifest'; link.href = 'manifest.json'; document.head.appendChild(link); }
+    if (!on && link) { link.parentNode.removeChild(link); deferred = null; }
+    if (on && isTop && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+  appOn();
+  function tell(kind) { try { frame.contentWindow.postMessage({ knu: kind, on: isFull() }, '*'); } catch (e) {} }
+  window.KNU_SHELL = { full: full, isFull: isFull,
+    app: function () { return { top: isTop, standalone: standalone(), ios: ios, prompt: !!deferred, canFull: canFull }; },
+    // 설치 창을 띄울 수 있으면 띄우고 'prompt'. 못 띄우면 'manual' (늦게 실패하면 fail 을 부름) → 홈 화면이 설치 방법을 보여 줌
+    install: function (fail) {
+      if (!deferred) return ios ? 'ios' : 'manual';
+      var e = deferred; deferred = null;
+      try { var p = e.prompt(); if (p && p.then) p.then(null, function () { if (fail) fail(); }); } catch (err) { return 'manual'; }
+      return 'prompt';
+    } };
+  function changed() {
+    // 전체 화면에서는 Esc 가 게임(건설 취소 등)으로 가게 함 — 길게 누르면 전체 화면이 풀림 (지원하는 브라우저만)
+    try { if (navigator.keyboard && navigator.keyboard.lock) { if (isFull()) navigator.keyboard.lock(['Escape']); else navigator.keyboard.unlock(); } } catch (e) {}
+    tell('fullnow');
+  }
+  document.addEventListener('fullscreenchange', changed);
+  document.addEventListener('webkitfullscreenchange', changed);
+  window.addEventListener('message', function (ev) {
+    var m = ev.data;
+    if (!m || ev.source !== frame.contentWindow) return;
+    if (m.knu === 'hello') { tell('shell'); remember(m.href); }
+    else if (m.knu === 'full') full(!!m.on);
+    else if (m.knu === 'mode') { turn(); appOn(); tell('app'); }
+  });
+  // 안의 페이지가 바뀔 때마다: 키보드가 바로 게임으로 가게 하고, 지금 전체 화면인지 알려 줌
+  frame.addEventListener('load', function () { try { frame.contentWindow.focus(); } catch (e) {} tell('shell'); });
+  window.addEventListener('focus', function () { try { frame.contentWindow.focus(); } catch (e) {} });
+  // 새로고침하면 보던 곳(챕터 · 홈 지도)으로 돌아옴. 게임을 새로 열면 시작 화면부터
+  var KEEP = 'kongju_demo_shell_url';
+  function remember(href) {
+    if (!href) return;
+    if (/index\.html/.test(href) && /\/home\/index\.html/.test(href) && !/재생\.html/.test(href)) href = href.replace(/[?#].*$/, '') + (/[?&]/.test(href) ? '?from=reload' : '');
+    try { sessionStorage.setItem(KEEP, href); } catch (e) {}
+  }
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, back = null;
+  // 게임이 쓰는 값(dev · cleared · just · from)만 홈으로 넘김 — 웹 호스팅이 주소 뒤에 다른 값을 붙이면 시작 화면을 건너뛰어 버림
+  var q = /[?&](dev=[01]|cleared=\d|just=\d|from=(start|reload))/.test(location.search) ? location.search : '';
+  if (nav.type === 'reload' && !q) { try { back = sessionStorage.getItem(KEEP); } catch (e) {} }
+  frame.src = back || 'home/index.html' + q;
+  if (location.search) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  turn();
+})();
+</script>
+</body>
+</html>

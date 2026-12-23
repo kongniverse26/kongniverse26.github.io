@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kongniverse</title>
+<meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
+<meta name="theme-color" content="#1a2150">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kongniverse">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="kongniverse">
+<meta property="og:description" content="KNU Story, by H.">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/images/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;--night:#111a3e;--deep:#0b1130;--moon:#eef1f8;--soft:#b4bfdd;--lamp:#ffd479}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--moon);font:17px/1.75 "Gowun Batang",serif;word-break:keep-all;overflow-x:clip}
+h1,h2,p{margin:0}p{text-wrap:balance}
+h1,h2,.en{font-family:"IM Fell DW Pica",Georgia,serif;font-weight:400;line-height:1.05}
+a:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+.scene{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;text-align:center}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.text{position:relative;padding:clamp(48px,10vh,96px) 20px 0;pointer-events:none}
+.text p{font-size:clamp(17px,1.8vw,20px)}
+.hint{position:absolute;left:0;right:0;bottom:18px;color:var(--soft);font-size:15px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font-size:clamp(58px,11vw,120px)}
+.text .knu{font-size:22px;color:var(--lamp);margin:10px 0 18px}.text .by{font-size:19px;font-style:italic;margin-top:8px;color:var(--soft)}
+#sky{cursor:pointer}
+.tw{animation:t 3.5s ease-in-out infinite alternate}@keyframes t{from{opacity:.45}to{opacity:1}}
+</style>
+<header class="scene" style="background:#1a2150">
+<svg id="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2150"/><stop offset=".6" stop-color="#4a4583"/><stop offset="1" stop-color="#d98f83"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#dusk)"/>
+<g id="stars" fill="#fff6df"></g>
+<path d="M612 338L648 330 676 342 704 352 714 384 758 382 764 346 704 352" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".45"/>
+<g class="tw" fill="#fff6df"><circle cx="612" cy="338" r="3.4"/><circle cx="648" cy="330" r="3"/><circle cx="676" cy="342" r="3.2"/><circle cx="704" cy="352" r="2.6"/><circle cx="714" cy="384" r="3.2"/><circle cx="758" cy="382" r="3.4"/><circle cx="764" cy="346" r="3.8"/></g>
+<path d="M0 455Q150 395 310 440T620 445 900 425 1200 445V560H0z" fill="#6a5590"/>
+<path d="M0 500Q200 465 420 490T830 488 1200 480V600H0z" fill="#453f78"/>
+<g fill="#2b2c60"><path d="M250 482h70v42h-70zM332 470h52v54h-52zM398 478h84v46h-84zM494 462h56v62h-56zM506 454h32v10h-32zM562 480h78v44h-78zM652 472h58v52h-58zM722 482h86v42h-86zM822 466h54v58h-54zM888 482h74v42h-74z"/></g>
+<g fill="#ffd479"><path d="M262 492h7v8h-7zM290 506h7v8h-7zM344 482h7v8h-7zM364 498h7v8h-7zM410 490h7v8h-7zM438 490h7v8h-7zM462 506h7v8h-7zM504 474h7v8h-7zM534 474h7v8h-7zM519 490h7v8h-7zM574 492h7v8h-7zM602 492h7v8h-7zM618 507h7v8h-7zM664 484h7v8h-7zM690 498h7v8h-7zM736 494h7v8h-7zM780 494h7v8h-7zM758 508h7v8h-7zM834 480h7v8h-7zM856 496h7v8h-7zM902 494h7v8h-7zM936 506h7v8h-7z"/></g>
+<path d="M0 545Q250 500 520 530T1200 515V640H0z" fill="#2a2d63"/>
+<path d="M0 640Q300 560 600 590T1200 610V700H0z" fill="#111a3e"/>
+<path d="M948 612q14-70-2-130h22q-8 66 12 130z" fill="#111a3e"/><path d="M956 350c40-14 76 10 78 44 34 14 34 66-6 74-14 34-62 36-78 14-34 14-72-10-64-46-26-26-6-66 24-62 6-14 24-24 46-24z" fill="#18214c"/>
+<g transform="translate(0 6)"><path d="M548 590c-4-32 2-48 20-50 18 2 25 18 22 50z" fill="#b5524f"/><path d="M582 545c7 10 9 26 7 45h-7c3-18 3-32 0-45z" fill="#e58a72"/><circle cx="568" cy="526" r="14" fill="#1c1b3c"/><path d="M556 538h24v7h-24z" fill="#ffd479"/>
+<g fill="#8a6148"><circle cx="609" cy="546" r="6"/><circle cx="629" cy="546" r="6"/><circle cx="619" cy="555" r="14"/><path d="M602 592c-3-20 4-28 17-28s20 8 17 28z"/></g><path d="M630 546c5 8 4 16 0 20 5 6 8 14 6 26h-6c1-16-1-22-5-27 5-6 6-11 5-19z" fill="#d99c6c"/></g>
+</svg>
+<div class="text"><h1>kongniverse</h1><p class="en knu">KNU Story</p><p class="en by">by H.</p></div>
+<p class="hint">하늘을 누르면 별이 하나 떠요.</p>
+</header>
+
+<style>
+h2{font-size:clamp(46px,8vw,84px);margin-bottom:16px}
+.text .st{color:var(--lamp);margin-top:12px;font-size:16px}
+.play{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:4px 30px;border:0;border-radius:3px;background:var(--lamp);color:#111a3e;font:700 18px "Gowun Batang",serif;text-decoration:none;cursor:pointer;pointer-events:auto}.play:hover{background:#fff}
+.w{fill:#263463;cursor:pointer;transition:fill .5s}.w.on{fill:var(--lamp)}
+.glow{animation:g 4s ease-in-out infinite alternate}@keyframes g{from{opacity:.55}to{opacity:1}}
+.rip{animation:r 5s ease-in-out infinite alternate}@keyframes r{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+</style>
+<main class="scene" style="background:#111a3e;min-height:max(100svh,920px)">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="nightsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111a3e"/><stop offset="1" stop-color="#47598f"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4b80"/><stop offset="1" stop-color="#0f1738"/></linearGradient>
+<radialGradient id="lg"><stop offset="0" stop-color="#ffd479" stop-opacity=".75"/><stop offset="1" stop-color="#ffd479" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="510" fill="url(#nightsky)"/>
+<g fill="#dfe6f5"><circle cx="90" cy="120" r="1.6"/><circle cx="210" cy="60" r="1.2"/><circle cx="300" cy="210" r="1.7"/><circle cx="160" cy="270" r="1.2"/><circle cx="455" cy="290" r="1.3"/><circle cx="860" cy="250" r="1.7"/><circle cx="960" cy="90" r="1.3"/><circle cx="1060" cy="190" r="1.8"/><circle cx="1130" cy="70" r="1.2"/><circle cx="1010" cy="310" r="1.2"/><circle cx="560" cy="320" r="1.2"/></g>
+<circle cx="672" cy="392" r="66" fill="#eef1f6"/><path d="M672 326a66 66 0 0 1 0 132 80 80 0 0 0 0-132z" fill="#cbd5ea"/>
+<path d="M0 420Q140 350 300 400T560 420 820 395 1020 370 1200 410V520H0z" fill="#31427a"/>
+<path d="M0 462Q180 410 380 452T800 452 1200 440V520H0z" fill="#1f2c5c"/>
+<g fill="#141d44">
+<path d="M90 420h120v90H90zM230 440h110v70H230zM360 425h70v85h-70z"/>
+<path d="M450 432h110v78H450zM562 400h84v110h-84zM580 388h48v14h-48zM648 432h112v78H648z"/>
+<path d="M790 440h100v70H790zM910 418h130v92H910zM1060 444h100v66h-100z"/>
+<path d="M0 510c10-40 40-40 50 0zM205 512c6-36 34-36 40 0zM428 512c4-30 26-30 32 0zM760 512c4-34 30-34 36 0zM885 512c6-32 28-32 34 0zM1036 512c6-34 28-34 34 0zM1155 512c6-40 40-40 50 0z"/>
+</g>
+<g id="wins"></g>
+<circle class="glow" cx="604" cy="424" r="34" fill="url(#lg)" pointer-events="none"/><rect x="598" y="417" width="12" height="15" fill="#ffd479"/>
+<rect y="508" width="1200" height="192" fill="url(#riv)"/>
+<g class="rip" stroke="#dfe6f5" stroke-width="2.4" stroke-linecap="round" opacity=".55"><path d="M640 524h68M652 538h44M630 553h74M656 569h40M644 588h52M660 606h26"/></g>
+<g class="rip" stroke="#ffd479" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M596 520h16M599 531h10M594 543h18"/></g>
+<g transform="translate(-68 0)"><path d="M722 572c6-34 30-46 58-42 30 4 44 22 48 42z" fill="#0b1130"/>
+<path d="M758 556h7M778 556h7" stroke="#d2434c" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke="#7f90c0" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M706 575q70 10 138 0M690 586q85 13 170 0"/></g></g>
+<path d="M0 655Q240 610 470 632T760 650 1200 640V700H0z" fill="#080d26"/>
+<g stroke="#080d26" stroke-width="3" stroke-linecap="round"><path d="M395 634l-7-44M405 634l3-56M416 634l10-40M720 648l-5-38M731 650l5-48M742 650l12-34M250 632l-8-40M262 632l5-52M960 645l-6-42M972 645l6-52"/></g>
+<circle class="glow" cx="568" cy="606" r="62" fill="url(#lg)"/>
+<g fill="#4a3850"><circle cx="507" cy="566" r="9"/><circle cx="537" cy="566" r="9"/><circle cx="522" cy="581" r="22"/><path d="M496 640c-4-34 8-46 26-46s31 12 27 46z"/><path d="M540 604q14-2 25-10l5 8q-12 12-27 14z"/></g>
+<path d="M538 568a22 22 0 0 1 4 24q8 12 7 48h-8q2-34-7-46 8-12 4-26z" fill="#c98f5c"/><circle cx="522" cy="636" r="6" fill="#5d4761"/>
+<path d="M568 594v7" stroke="#ffd479" stroke-width="2"/><rect x="561" y="601" width="14" height="18" rx="3" fill="#ffe3a3"/><path d="M559 601h18M559 619h18" stroke="#2a2036" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="text"><h2>Kongju Defense</h2><p>어젯밤, 금강에서 무언가 깨어났습니다.<br>크눙이가 되어 대학본부를 지켜 주세요.</p>
+<a class="play" href="games/kongju-defense/">게임하기</a></div>
+<p class="hint">창문을 누르면 불이 켜져요.</p>
+</main>
+
+<style>
+.end{background:#080d26;text-align:center;padding:clamp(48px,6vw,80px) 20px}
+.end a{display:inline-flex;align-items:center;min-height:52px;padding:4px 32px;background:var(--lamp);color:#111a3e;text-decoration:none;font-size:21px;border-radius:3px}.end a:hover{background:#fff}
+</style>
+<footer class="end" hidden><a class="en" id="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></footer>
+
+<script>
+{
+  // 인스타 버튼: site.json의 instagram 값을 넣으면 나타남
+  fetch('site.json', { cache: 'no-cache' }).then((r) => r.json()).then((site) => {
+    if (!site.instagram || site.instagram === 'YOUR_INSTA_ID') return;
+    document.getElementById('insta').href = 'https://www.instagram.com/' + encodeURIComponent(site.instagram) + '/';
+    document.querySelector('.end').hidden = false;
+  }).catch(() => {});
+  // 창문: [왼쪽 x, 위 y, 가로 개수, 세로 개수]
+  const blocks = [[104,434,5,3],[243,453,5,2],[371,438,3,3],[463,445,5,3],[574,417,1,4],[622,417,1,4],[662,445,5,3],[803,453,4,2],[925,432,5,3],[1073,456,4,2]];
+  const g = document.getElementById('wins');
+  for (const [x, y, c, r] of blocks) for (let i = 0; i < c; i++) for (let j = 0; j < r; j++) {
+    const w = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    for (const [k, v] of Object.entries({ x: x + i * 20, y: y + j * 21, width: 11, height: 13, class: 'w' })) w.setAttribute(k, v);
+    w.addEventListener('click', () => w.classList.toggle('on'));
+    g.append(w);
+  }
+  // 별: 처음에 뿌려 두고, 하늘을 누르면 하나씩 더
+  const sky = document.getElementById('sky'), stars = document.getElementById('stars');
+  const star = (x, y, r, o) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    for (const [k, v] of Object.entries({ cx: x, cy: y, r, opacity: o })) c.setAttribute(k, v);
+    stars.append(c);
+  };
+  let n = 11; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 170; i++) { const y = rnd() * 420; star(rnd() * 1200, y, .6 + rnd() * 1.5, (1 - y / 520) * (.4 + rnd() * .6)); }
+  sky.addEventListener('click', (e) => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(sky.getScreenCTM().inverse());
+    if (p.y < 440) star(p.x, p.y, 3 + Math.random() * 2, 1);
+  });
+}
+</script>
+</body>
+</html>

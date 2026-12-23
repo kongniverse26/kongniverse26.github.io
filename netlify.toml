@@ -1,0 +1,4 @@
+# Netlify에 올릴 때 사용하는 설정 (GitHub Pages만 쓴다면 무시해도 됩니다)
+[build]
+  command = "node tools/build.mjs"
+  publish = "_site"

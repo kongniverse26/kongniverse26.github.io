@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공주대 디펜스 — 시네마</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #eef3ff;
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; user-select: none; -webkit-user-select: none; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  /* 화면 왼쪽 반: 누르면 이전 문장 / 오른쪽 반: 꾹 누르고 있는 동안 2배속 */
+  .half { position: fixed; top: 0; bottom: 0; width: 50%; cursor: pointer; display: flex; align-items: center; touch-action: none; -webkit-touch-callout: none; }
+  #prev { left: 0; justify-content: flex-start; } #next { right: 0; justify-content: flex-end; }
+  .half b { margin: 0 3vw; font-size: 54px; color: #fff; opacity: 0; text-shadow: 0 2px 10px #000; transition: opacity .35s; pointer-events: none; }
+  .half.flash b { opacity: .85; transition: none; }
+  #skip { position: fixed; right: 18px; bottom: 18px; z-index: 2; padding: 10px 18px; font-size: 15px; font-weight: 800; font-family: inherit; color: #fff; cursor: pointer;
+    border-radius: 10px; border: 1px solid rgba(255, 150, 120, .4); background: rgba(30, 10, 12, .7); opacity: .55; transition: opacity .2s; }
+  #skip:hover { opacity: 1; }
+  #title { position: fixed; left: 18px; top: 14px; font-size: 13px; font-weight: 800; opacity: .5; pointer-events: none; }
+  #guide { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
+    padding: 5px 12px; border-radius: 8px; background: rgba(0, 0, 0, .5); transition: opacity 1s; }
+  #guide.show { opacity: .8; }
+  /* 오른쪽 위의 작은 안내: 꾹 누르는 동안에는 밝아지며 '2배속' 으로 바뀜 */
+  #fast { position: fixed; right: 16px; top: 12px; z-index: 2; font-size: 12px; font-weight: 700; opacity: .5; pointer-events: none;
+    padding: 4px 10px; border-radius: 8px; background: rgba(0, 0, 0, .45); transition: opacity .2s, background .2s, transform .2s; transform-origin: top right; }
+  #fast.on { opacity: 1; background: rgba(242, 182, 42, .92); color: #3a2600; transform: scale(1.25); }
+  #tap { position: fixed; inset: 0; z-index: 3; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, .6); cursor: pointer; }
+  #tap div { padding: 18px 34px; font-size: 22px; font-weight: 800; border-radius: 14px; background: linear-gradient(#ffdf6b, #f2b62a); color: #3a2600; }
+</style>
+</head>
+<body>
+<video id="v" playsinline preload="auto"></video>
+<div class="half" id="prev"><b>◀</b></div>
+<div class="half" id="next"><b>▶</b></div>
+<div id="title"></div>
+<div id="guide">화면 왼쪽 ◀ 이전 문장 · 오른쪽 꾹 누르기 ▶▶ 2배속</div>
+<div id="fast">오른쪽 화면 꾹 누르기 ▶▶ 2배속</div>
+<button id="skip">건너뛰기 ▶▶</button>
+<div id="tap"><div>▶ 시네마 보기</div></div>
+<script src="cues.js"></script>
+<script>
+// 사용: play.html?v=<이름>&next=<끝나면 갈 주소 (이 페이지 기준 상대 경로)>
+(function () {
+  // 시네마 이름 → 영상 파일 (이 폴더 기준)
+  var FILES = { '오프닝': 'opening.mp4', '1': 'ch1.mp4' };
+  var NAMES = { '오프닝': '오프닝', '1': '챕터 1 클리어' };
+  var qs = new URLSearchParams(location.search);
+  var key = qs.get('v'), next = qs.get('next') || '../home/index.html?from=cine';
+  var v = document.getElementById('v'), done = false;
+  function go() { if (done) return; done = true; location.href = next; }
+  if (!FILES[key]) { go(); return; }
+  try { var seen = JSON.parse(localStorage.getItem('kongju_demo_seen') || '{}'); seen[key] = 1; localStorage.setItem('kongju_demo_seen', JSON.stringify(seen)); } catch (e) {}
+  document.title = '공주대 디펜스 — ' + NAMES[key];
+  document.getElementById('title').textContent = '🎬 ' + NAMES[key];
+  try { var vol = parseFloat(localStorage.getItem('kongju_demo_cine_vol')); if (!isNaN(vol)) v.volume = Math.max(0, Math.min(1, vol)); } catch (e) {}
+  v.src = encodeURI(FILES[key]);
+  v.addEventListener('ended', go);
+  v.addEventListener('error', go);           // 영상을 못 읽으면 그냥 다음으로
+
+  // ---------------- 문장 단위로 앞뒤 이동
+  var CUES = ((window.CINE_CUES || {})[key] || []).map(function (c) { return c[0]; });
+  var LEAD = 0.12;                            // 자막이 뜨기 조금 전으로
+  function cueIndex(t) { var i = -1; for (var k = 0; k < CUES.length; k++) if (CUES[k] - LEAD <= t + 0.05) i = k; return i; }
+  function seek(t) { v.currentTime = Math.max(0, t); if (v.paused) v.play(); }
+  function nextLine() {
+    var i = cueIndex(v.currentTime);
+    if (i + 1 < CUES.length) seek(CUES[i + 1] - LEAD);
+    else if (isFinite(v.duration)) seek(v.duration - 0.05);   // 마지막 문장 다음 = 끝
+  }
+  function prevLine() {
+    var i = cueIndex(v.currentTime);
+    seek(i >= 1 ? CUES[i - 1] - LEAD : 0);
+  }
+  function flash(id) { var el = document.getElementById(id); el.classList.add('flash'); void el.offsetWidth; setTimeout(function () { el.classList.remove('flash'); }, 60); }
+  document.getElementById('prev').addEventListener('click', function () { prevLine(); flash('prev'); });
+  // 오른쪽 화면: 꾹 누르고 있는 동안 2배속, 떼면 원래 속도 (다음 문장으로 넘기기는 → 키)
+  var FAST = 2, fastEl = document.getElementById('fast'), nextEl = document.getElementById('next'), FAST_TEXT = fastEl.textContent, holding = false;
+  function fast(on) {
+    if (on === holding) return;
+    holding = on;
+    v.playbackRate = on ? FAST : 1;
+    fastEl.classList.toggle('on', on);
+    fastEl.textContent = on ? '▶▶ ' + FAST + '배속' : FAST_TEXT;
+    nextEl.classList.toggle('flash', on);
+    if (on && v.paused) v.play();
+  }
+  nextEl.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    e.preventDefault();
+    try { nextEl.setPointerCapture(e.pointerId); } catch (err) { /* 못 잡아도 떼면 끝남 */ }
+    fast(true);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { nextEl.addEventListener(n, function () { fast(false); }); });
+  nextEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  addEventListener('blur', function () { fast(false); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) fast(false); });
+  v.addEventListener('ratechange', function () { if (holding && v.playbackRate !== FAST) v.playbackRate = FAST; });   // 문장을 옮겨도 누르는 동안은 2배속
+
+  document.getElementById('skip').addEventListener('click', go);
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Enter') go();
+    else if (e.key === 'ArrowRight') { nextLine(); flash('next'); }
+    else if (e.key === 'ArrowLeft') { prevLine(); flash('prev'); }
+    else if (e.key === ' ') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  });
+  var guide = document.getElementById('guide');
+  function showGuide() { guide.classList.add('show'); setTimeout(function () { guide.classList.remove('show'); }, 3500); }
+  var tap = document.getElementById('tap');
+  tap.addEventListener('click', function () { tap.style.display = 'none'; v.play(); showGuide(); });
+  // 브라우저가 소리 있는 자동 재생을 막으면 한 번 눌러서 시작
+  var p = v.play();
+  if (p && p.then) p.then(showGuide, function () { tap.style.display = 'flex'; });
+})();
+</script>
+</body>
+</html>
