@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공주대 디펜스 — 시네마</title>
+<title>고마 — 시네마</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #eef3ff;
     font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; user-select: none; -webkit-user-select: none; }
@@ -50,7 +50,7 @@
   function go() { if (done) return; done = true; location.href = next; }
   if (!FILES[key]) { go(); return; }
   try { var seen = JSON.parse(localStorage.getItem('kongju_demo_seen') || '{}'); seen[key] = 1; localStorage.setItem('kongju_demo_seen', JSON.stringify(seen)); } catch (e) {}
-  document.title = '공주대 디펜스 — ' + NAMES[key];
+  document.title = '고마 — ' + NAMES[key];
   document.getElementById('title').textContent = '🎬 ' + NAMES[key];
   try { var vol = parseFloat(localStorage.getItem('kongju_demo_cine_vol')); if (!isNaN(vol)) v.volume = Math.max(0, Math.min(1, vol)); } catch (e) {}
   v.src = encodeURI(FILES[key]);
