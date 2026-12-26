@@ -2,7 +2,7 @@
      <script async src="/stats.js"></script>      (게임 틀은 src="stats.js")
    · 여기서 무슨 일이 나도 게임에는 영향이 없음 (전부 try 안, async, 게임 저장 칸은 건드리지 않음)
    · 보내는 것: 무작위 번호, 어느 링크로 왔는지, 휴대폰/컴퓨터, 화면을 보고 있던 시간. 이름·IP·위치는 저장하지 않음
-   · 링크 뒤에 ?s=insta 처럼 붙이면 어느 링크인지 나눠서 셈. ?s=me 로 한 번 열면 그 기기는 세지 않음 (?s=notme 로 되돌림)
+   · 링크 뒤에 ?s=insta 처럼 붙이면 어느 링크인지 나눠서 셈. ?s=me 로 한 번 열면 그 기기는 예전 기록까지 통계에서 빠짐 (?s=notme 로 되돌림)
    · 사이트와 게임은 주소가 달라서, 사이트의 「게임하기」를 누르는 순간에만 번호를 주소 뒤에 붙여 넘김 → 한 사람 · 한 접속으로 이어 셈
    · 홈 화면에 설치한 앱으로 열면 들어온 곳을 app 으로 적음. 설치한 앱은 주소창이 없으니
      시작 화면 오른쪽 아래 버전 글자를 3초 안에 5번 누르면 그 기기를 세지 않음 (다시 5번 = 되돌림) */
@@ -50,6 +50,22 @@
     var vid = L.getItem('stats_v');
     if (k && vid !== k[1]) { vid = k[1]; L.setItem('stats_v', vid); }
     if (!vid) { vid = rid(); L.setItem('stats_v', vid); }
+    // 이 기기의 예전 기록도 통계에서 빼 달라고(또는 도로 넣어 달라고) 서버에 알림
+    function mine() {
+      try {
+        var body = JSON.stringify({ vid: vid, off: off ? 1 : 0 });
+        if (!(navigator.sendBeacon && navigator.sendBeacon(API + '/mine', body))) fetch(API + '/mine', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {});
+      } catch (e) {}
+    }
+    if (first === 'me' || first === 'notme') {
+      mine();
+      try {
+        var box = document.createElement('div');
+        box.textContent = off ? '이 기기는 통계에서 뺐어요' : '이 기기를 다시 통계에 넣어요';
+        box.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;padding:9px 16px;border-radius:8px;background:#fff;color:#111;font:15px/1.4 sans-serif;white-space:nowrap;pointer-events:none';
+        document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4000);
+      } catch (e) {}
+    }
     function fresh(src) { return { id: rid(), src: src, sec: 0, fight: 0, game: 0, t: Date.now() }; }
     try { v = JSON.parse(S.getItem('stats_s')); } catch (e) {}
     if (k) { if (!v || v.id !== k[2]) { v = fresh(tag || k[3]); v.id = k[2]; } }   // 사이트에서 하던 접속을 이어 감
@@ -81,7 +97,8 @@
         taps.push(n); while (taps[0] < n - 3000) taps.shift();
         if (taps.length < 5) return;
         taps = []; off = !off;
-        if (off) L.setItem('stats_off', '1'); else { L.removeItem('stats_off'); send(); }
+        if (off) L.setItem('stats_off', '1'); else L.removeItem('stats_off');
+        mine(); if (!off) send();
         var old = el.getAttribute('data-ver') || el.textContent; el.setAttribute('data-ver', old); el.textContent = off ? '통계에서 뺌' : '통계에 넣음';
         setTimeout(function () { try { el.textContent = old; } catch (e) {} }, 1800);
       } catch (e) {}
