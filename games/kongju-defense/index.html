@@ -9,7 +9,8 @@
 <meta http-equiv="refresh" content="1; url=https://goma.kongniverse.workers.dev/">
 <script>
 // 옛 게임 주소로 들어오면 정식판으로 보냄
-try { location.replace('https://goma.kongniverse.workers.dev/'); } catch (e) {}
+// ?s=insta 같은 링크 표시는 그대로 넘김
+try { location.replace('https://goma.kongniverse.workers.dev/' + (/^\?s=[a-z0-9_-]{1,20}$/i.test(location.search) ? location.search : '')); } catch (e) {}
 </script>
 </head>
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1130;color:#eef1f8;font:18px/1.7 serif;text-align:center">
