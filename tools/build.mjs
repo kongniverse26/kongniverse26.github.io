@@ -78,7 +78,7 @@ const abs = (p) => (/^https?:/.test(p) ? p : `${siteUrl}/${p.replace(/^\.?\//, '
 for (const g of games) {
   const hasThumb = g.thumbnail && (/^https?:/.test(g.thumbnail) || existsSync(path.join(root, g.thumbnail)));
   const image = abs(hasThumb ? g.thumbnail : 'images/og-default.png');
-  const target = `../../game.html?id=${encodeURIComponent(g.id)}`;
+  const target = g.hidden ? `../../game.html?id=${encodeURIComponent(g.id)}` : `../../#${g.id}`;   // 첫 화면(index.html) 안의 자세한 화면
   const title = `${g.title} | 공니버스`;
   const desc = g.status === '개발 중' ? `[출시 예정] ${g.description}` : g.description;
   const html = `<!doctype html>
@@ -95,7 +95,7 @@ for (const g of games) {
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:url" content="${esc(`${siteUrl}/g/${g.id}/`)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${esc(`${siteUrl}/game.html?id=${encodeURIComponent(g.id)}`)}">
+<link rel="canonical" href="${esc(g.hidden ? `${siteUrl}/game.html?id=${encodeURIComponent(g.id)}` : `${siteUrl}/`)}">
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <script>location.replace(${JSON.stringify(target)});</script>
 </head>

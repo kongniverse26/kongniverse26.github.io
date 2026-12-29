@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <script>
+  // 게임 소개는 이제 첫 화면 안에 있음 → 예전 주소로 오면 그쪽으로 보냄 (공주대숲만 이 페이지를 그대로 씀)
+  { const id = new URLSearchParams(location.search).get('id'), to = { 'kongju-td': 'goma', 'kongju-horror': 'ghost' }[id] || id; if (['goma', 'delivery', 'ghost'].includes(to)) location.replace('./#' + to); }
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>게임 | 공니버스</title>

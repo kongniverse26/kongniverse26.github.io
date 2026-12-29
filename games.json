@@ -1,24 +1,38 @@
 [
   {
-    "id": "kongju-horror",
-    "title": "신관의 밤 (가제)",
-    "description": "불 꺼진 공주대 신관캠퍼스, 막차를 놓친 당신에게만 들리는 발소리. 스토리 중심 공포게임.",
-    "thumbnail": "images/kongju-horror.png",
-    "playUrl": "",
-    "tags": ["공포", "스토리"],
-    "playTime": "약 20분",
-    "status": "개발 중",
-    "releasedAt": "",
-    "controls": ["이동 : WASD / 방향키", "조사하기 : E", "손전등 : F"]
+    "id": "goma",
+    "title": "고마",
+    "description": "어젯밤, 금강에서 무언가 깨어났습니다. 크눙이와 함께 대학본부를 지키는 3D 디펜스 게임.",
+    "thumbnail": "images/goma.jpg",
+    "playUrl": "https://goma.kongniverse.workers.dev/",
+    "tags": [
+      "디펜스"
+    ],
+    "status": "출시",
+    "releasedAt": "2026-12-26"
   },
   {
-    "id": "kongju-td",
-    "title": "공주대 타워 디펜스",
-    "description": "캠퍼스로 몰려오는 과제와 마감의 물결을 타워로 막아내는 디펜스 게임.",
-    "thumbnail": "",
+    "id": "delivery",
+    "title": "공주대 배달",
+    "description": "오토바이를 타고 공주대 캠퍼스와 학교 앞 상가를 오가며 배달하는 게임.",
+    "thumbnail": "images/delivery.jpg",
     "playUrl": "",
-    "tags": ["전략", "디펜스"],
-    "playTime": "미정",
+    "tags": [
+      "배달"
+    ],
+    "status": "개발 중",
+    "releasedAt": ""
+  },
+  {
+    "id": "ghost",
+    "title": "인사대 괴담",
+    "description": "밤늦게 인사대에 혼자 남은 학생이 이상한 일을 겪는 공포 게임.",
+    "thumbnail": "images/ghost.jpg",
+    "playUrl": "",
+    "tags": [
+      "공포",
+      "스토리"
+    ],
     "status": "개발 중",
     "releasedAt": ""
   },
@@ -28,11 +42,19 @@
     "description": "공주대 캠퍼스를 천천히 걸어 다니며 사람들을 만나고 작은 퀘스트를 해결하는 미니 RPG.",
     "thumbnail": "images/kongju-forest.png",
     "playUrl": "games/kongju-forest/index.html",
-    "tags": ["RPG", "탐험", "힐링"],
+    "tags": [
+      "RPG",
+      "탐험",
+      "힐링"
+    ],
     "playTime": "약 15분",
     "status": "베타",
     "releasedAt": "2026-12-12",
     "hidden": true,
-    "controls": ["이동 : WASD / 방향키 / 화면 터치", "대화하기 : Space / 탭", "메뉴 : Esc"]
+    "controls": [
+      "이동 : WASD / 방향키 / 화면 터치",
+      "대화하기 : Space / 탭",
+      "메뉴 : Esc"
+    ]
   }
 ]
