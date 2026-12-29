@@ -83,7 +83,8 @@ h2{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}.back:hover{color:#fff}
 .cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:16px 32px;align-items:start}
 .view{background:#080d26;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
-.view>*{display:block;width:100%;height:100%;object-fit:contain}
+.view{position:relative}.view>video,.view>img{display:block;width:100%;height:100%;object-fit:contain}
+#sound{position:absolute;right:12px;top:12px;min-height:44px;padding:4px 18px;border:0;border-radius:4px;background:var(--lamp);color:#111a3e;font:700 16px "Gowun Batang",serif;cursor:pointer}
 .shots{grid-column:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .shots button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;background:none;cursor:pointer;opacity:.8}.shots button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--lamp)}.shots button:hover{opacity:1}
 .shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -99,7 +100,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <article class="game" id="g-goma" hidden>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view" id="view"><video id="clip" src="images/goma/play.mp4" poster="images/goma/play.jpg" muted loop playsinline controls preload="none" aria-label="고마 플레이 영상"></video><img id="big" alt="" hidden></div>
+<div class="view" id="view"><video id="clip" src="images/goma/play-sound.mp4" poster="images/goma/play.jpg" loop playsinline controls preload="none" aria-label="고마 플레이 영상"></video><img id="big" alt="" hidden><button type="button" id="sound" hidden>소리 켜기</button></div>
 <div class="info"><h2>고마</h2><p>어젯밤, 금강에서 무언가 깨어났습니다. 크눙이가 되어 학우들과 진지를 세우고 대학본부를 지켜 주세요.</p>
 <a class="play" href="https://goma.kongniverse.workers.dev/">게임 실행</a>
 <dl><dt>장르</dt><dd>3D 디펜스</dd><dt>기기</dt><dd>컴퓨터, 휴대폰</dd><dt>이동·공격</dt><dd>오른쪽 클릭 (휴대폰은 조이스틱)</dd><dt>스킬</dt><dd>Q, W</dd><dt>진지</dt><dd>빈 자리를 눌러 세우기</dd></dl></div>
@@ -152,12 +153,21 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
   const home = document.getElementById('home'), games = [...document.querySelectorAll('.game')];
   const clip = document.getElementById('clip'), big = document.getElementById('big');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 소리와 함께 재생. 브라우저가 막으면(링크로 바로 들어왔을 때 등) 소리 없이 재생하고 [소리 켜기] 단추를 보여 줌
+  const sound = document.getElementById('sound');
+  clip.volume = .6;
+  const play = () => clip.play().catch((e) => {
+    if (e.name !== 'NotAllowedError' || clip.muted) return;
+    clip.muted = true; clip.play().catch(() => {});
+  });
+  clip.addEventListener('volumechange', () => { sound.hidden = !clip.muted || clip.hidden; });
+  sound.addEventListener('click', () => { clip.muted = false; play(); });
   const show = () => {
     const now = games.find((g) => g.id === 'g-' + location.hash.slice(1));
     home.hidden = !!now;
     for (const g of games) g.hidden = g !== now;
     document.title = now ? now.querySelector('h2').textContent + ' | kongniverse' : 'kongniverse';
-    if (now && now.id === 'g-goma' && !clip.hidden && !calm) clip.play().catch(() => {}); else clip.pause();
+    if (now && now.id === 'g-goma' && !clip.hidden && !calm) play(); else clip.pause();
     scrollTo(0, 0);
   };
   addEventListener('hashchange', show);
@@ -168,7 +178,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     for (const o of thumbs) o.setAttribute('aria-pressed', o === t);
     const video = 'video' in t.dataset, img = t.querySelector('img');
     clip.hidden = !video; big.hidden = video;
-    if (video) clip.play().catch(() => {}); else { clip.pause(); big.src = img.src; big.alt = img.alt; }
+    sound.hidden = !video || !clip.muted;
+    if (video) play(); else { clip.pause(); big.src = img.src; big.alt = img.alt; }
   });
   // 별: 처음에 뿌려 두고, 하늘을 누르면 하나씩 더
   const sky = document.getElementById('sky'), stars = document.getElementById('stars');
