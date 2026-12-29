@@ -13,7 +13,7 @@
   },
   {
     "id": "delivery",
-    "title": "공주대 배달",
+    "title": "식기 전에",
     "description": "오토바이를 타고 공주대 캠퍼스와 학교 앞 상가를 오가며 배달하는 게임.",
     "thumbnail": "images/delivery.jpg",
     "playUrl": "",
@@ -25,8 +25,8 @@
   },
   {
     "id": "ghost",
-    "title": "인사대 괴담",
-    "description": "밤늦게 인사대에 혼자 남은 학생이 이상한 일을 겪는 공포 게임.",
+    "title": "사이렌",
+    "description": "밤늦게 인사대에 혼자 남은 학생에게 사이렌 소리가 들려오는 공포 게임.",
     "thumbnail": "images/ghost.jpg",
     "playUrl": "",
     "tags": [
