@@ -7,11 +7,16 @@
    · 챕터를 하는 동안은 게임의 값을 '읽기만' 해서 몇 챕터 · 몇 웨이브 · 이겼는지 졌는지 · 진지 수 · 화면 빠르기(fps)를 같이 보냄. 게임의 값은 하나도 바꾸지 않음
    · 홈 화면에 설치한 앱으로 열면 들어온 곳을 app 으로 적음. 설치한 앱은 주소창이 없으니
      시작 화면 오른쪽 아래 버전 글자를 3초 안에 5번 누르면 그 기기를 세지 않음 (다시 5번 = 되돌림) */
+/* · 다른 게임(식기 전에)은 <script async src="stats.js" data-g="sikgi"></script> 처럼 이름을 붙여 넣고,
+     게임이 window.STATS = { play: 시작했나, at: 'home'·'story'·'free'·'play', n: 어디까지 갔나, m: 한 횟수 } 를 채워 두면 읽어 감 */
 (function () {
   'use strict';
   try {
     var API = 'https://goma-stats.kongniverse.workers.dev';   // 통계 서버 주소 — 비우면 아무것도 안 함
     var GAME = 'https://goma.kongniverse.workers.dev';        // 게임(정식판) 주소
+    var ALSO = ['https://sikgi.kongniverse.workers.dev'];   // 고마 말고 다른 게임들
+    if (window.STATS_TEST_ALSO) ALSO = window.STATS_TEST_ALSO;
+    var me = document.currentScript, G2 = me && me.getAttribute('data-g') || '';   // 다른 게임이면 그 이름, 사이트와 고마는 빈칸
     if (window.STATS_TEST_API) API = window.STATS_TEST_API;
     if (window.STATS_TEST_GAME) GAME = window.STATS_TEST_GAME;
     var UA = navigator.userAgent;
@@ -28,7 +33,7 @@
     if (tag === 'me' || tag === 'notme') tag = '';
     var off = !!L.getItem('stats_off');   // 이 기기는 세지 않음
 
-    var fr = document.getElementById('frame'), game = !!fr, now = Date.now(), v = null;
+    var fr = document.getElementById('frame'), game = !!fr || !!G2, now = Date.now(), v = null;
     var dev = /iPhone|iPod|Android.*Mobile/i.test(UA) ? 'phone' : /iPad|Android/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'tablet' : 'pc';
     // 홈 화면에 설치한 앱으로 열렸는지 (게임 틀의 standalone() 과 같은 검사)
     var app = false;
@@ -61,7 +66,7 @@
     if (first === 'me' || first === 'notme') {
       mine();
       try {
-        var box = document.createElement('div');
+        var box = document.createElement('div'); box.id = 'stats-note';
         box.textContent = off ? '이 기기는 통계에서 뺐어요' : '이 기기를 다시 통계에 넣어요';
         box.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;padding:9px 16px;border-radius:8px;background:#fff;color:#111;font:15px/1.4 sans-serif;white-space:nowrap;pointer-events:none';
         document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4000);
@@ -69,17 +74,20 @@
     }
     function fresh(src) { return { id: rid(), src: src, sec: 0, fight: 0, game: 0, t: Date.now() }; }
     try { v = JSON.parse(S.getItem('stats_s')); } catch (e) {}
-    if (k) { if (!v || v.id !== k[2]) { v = fresh(tag || k[3]); v.id = k[2]; } }   // 사이트에서 하던 접속을 이어 감
+    if (G2) { if (!v || !v.id || now - v.t > IDLE) v = fresh(tag || (k ? k[3] : from())); }   // 다른 게임은 접속을 따로 셈 (사람 번호는 그대로)
+    else if (k) { if (!v || v.id !== k[2]) { v = fresh(tag || k[3]); v.id = k[2]; } }   // 사이트에서 하던 접속을 이어 감
     else if (!v || !v.id || now - v.t > IDLE || (tag && tag !== v.src)) v = fresh(from());   // 30분 넘게 비우면 새 접속으로 셈
-    if (game) v.game = 1;
+    if (game && !G2) v.game = 1;
+    if (G2 && (k || tag || first)) try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])(k|s)=[^&]*/g, '$1').replace(/[?&]+$/, '').replace(/([?&])&+/g, '$1') + location.hash); } catch (e) {}   // 주소를 복사해 남에게 줘도 번호가 딸려 가지 않게
 
     // 사이트의 「게임하기」: 누르는 순간에만 번호를 붙였다가 곧 뗌 (링크를 복사해 남에게 줘도 번호가 딸려 가지 않게)
     if (!game) document.addEventListener('click', function (e) {
       try {
         var a = e.target && e.target.closest && e.target.closest('a[href]');
-        if (!a || (a.href !== GAME && a.href.indexOf(GAME + '/') !== 0)) return;
+        var to = a && [GAME].concat(ALSO).filter(function (g) { return a.href === g || a.href.indexOf(g + '/') === 0; })[0];
+        if (!to) return;
         var plain = a.href;
-        a.href = GAME + '/?' + (off ? 's=me' : (first === 'notme' ? 's=notme&' : '') + 'k=' + vid + '.' + v.id + '.' + v.src);
+        a.href = to + '/?' + (off ? 's=me' : (first === 'notme' ? 's=notme&' : '') + 'k=' + vid + '.' + v.id + '.' + v.src);
         setTimeout(function () { a.href = plain; }, 800);
       } catch (e) {}
     }, true);
@@ -154,7 +162,8 @@
         S.setItem('stats_s', JSON.stringify(v));
         if (off) return;
         var o = { id: v.id, vid: vid, src: v.src, dev: dev, game: v.game, sec: Math.round(v.sec), fight: Math.round(v.fight), ua: ua };
-        if (game) { o.at = pos; o.cl = num('kongju_defense_cleared'); o.hd = hardN(); }
+        if (G2) { var X = window.STATS || {}; o.g = G2; o.at = pos; o.cl = X.n | 0; o.hd = X.m | 0; }
+        else if (game) { o.at = pos; o.cl = num('kongju_defense_cleared'); o.hd = hardN(); }
         if (run) o.run = { id: run.id, ch: run.ch, mode: run.mode, st: run.st, wave: run.wave, waves: run.waves, res: run.res, sec: Math.round(run.sec), hp: run.hp, kills: run.kills, gold: run.gold, tw: run.tw, tws: run.tws, sk: run.sk, fps: run.ft > 5 ? Math.round(run.fn / run.ft) : 0, load: run.load };
         var body = JSON.stringify(o);
         if (!(navigator.sendBeacon && navigator.sendBeacon(API + '/hit', body))) fetch(API + '/hit', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {});
@@ -167,14 +176,16 @@
       if (document.visibilityState !== 'visible') return false;
       if (/\/cinema\//.test(p)) act = n;
       if (n - act > AFK) return false;
-      if (n - v.t > IDLE) { v = fresh(v.src); v.game = game ? 1 : 0; }
+      if (n - v.t > IDLE) { v = fresh(v.src); v.game = game && !G2 ? 1 : 0; }
       v.t = n;
-      if (game) { v.sec += d; if (/\/chapter\//.test(p)) v.fight += d; }
+      if (G2) { var X = window.STATS; if (X && X.play) { v.game = 1; v.sec += d; if (X.at === 'story') v.fight += d; } }
+      else if (game) { v.sec += d; if (/\/chapter\//.test(p)) v.fight += d; }
       return true;
     }
     // 챕터에 들어감 · 시작함 · 웨이브가 바뀜 · 끝남 → 그때 바로 한 번 보냄 (그 밖에는 1분마다)
     function watchRun(live) {
       if (!game) return false;
+      if (G2) { var X = window.STATS || {}; pos = X.at || ''; if (sig === pos + '|' + X.n + '|' + X.m) return false; sig = pos + '|' + X.n + '|' + X.m; return true; }
       look(step, live);
       var s = pos + (run ? '|' + run.id + '|' + run.st + '|' + run.wave + '|' + run.res + '|' + (run.load ? 1 : 0) : '');
       if (s === sig) return false;
