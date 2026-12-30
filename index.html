@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kongniverse</title>
-<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above three picture cards: two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
+<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror); the phone-friendly group has two upcoming ones, 공주대 합치기 (building merge puzzle) and 공주대 쌓기 (building stacking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
 <meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
 <meta name="theme-color" content="#1a2150">
 <meta property="og:type" content="website">
@@ -66,19 +66,35 @@ h1{font-size:clamp(56px,min(11vw,14svh),140px);line-height:1}
 .about{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);padding:clamp(22px,3.6svh,38px) 16px clamp(18px,3svh,32px);text-align:center;font-size:clamp(23px,2.5vw,32px);font-weight:700;line-height:1.35}
 .about svg{flex:none;width:clamp(90px,14vw,190px);height:auto}br.m{display:none}@media(max-width:700px){br.m{display:inline}}.about svg:last-child{transform:scaleX(-1)}
 @media(min-width:701px) and (max-height:820px){.cards img{aspect-ratio:2/1!important}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1240px;margin:0 auto;padding:14px max(3vw,16px) 24px}
-.cards a{display:flex;flex-direction:column;background:#1b2552;color:inherit;text-decoration:none;border-radius:6px;overflow:hidden}
+.shelf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3.3fr);gap:20px 0;max-width:1440px;margin:0 auto;padding:10px max(3vw,16px) 28px}
+.shelf section+section{border-left:1px solid #3a4680;margin-left:24px;padding-left:24px}
+.kind{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;line-height:1.3;color:var(--lamp)}.kind svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fit{display:flex;flex-direction:column}.fit .cards{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+.cards.cards>.row{flex-direction:row;align-items:stretch}.cards>.row img{width:44%;height:auto;aspect-ratio:auto!important}.cards>.row>div{flex:1;align-self:center;padding:10px 14px}.cards>.row h3{font-size:22px}
+.cards>*{display:flex;flex-direction:column;background:#1b2552;color:inherit;text-decoration:none;border-radius:6px;overflow:hidden}
 .cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}.cards a:hover img{transform:scale(1.04)}.cards a:hover{background:#26336a}
-.cards a>div{position:relative;padding:12px 18px 16px;background:inherit}
-h2{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1.55}
+.cards>*>div{position:relative;padding:12px 18px 16px;background:inherit}
+h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1.55}
 .st{color:var(--soft)}.st.on{color:var(--lamp)}
-@media(max-width:700px){h1{font-size:min(16.5vw,96px)}.top{height:clamp(200px,32svh,320px)}.about{padding:18px 16px 14px;font-size:23px}.about svg{display:none}.cards{grid-template-columns:1fr;gap:10px;padding-top:10px}.cards a{flex-direction:row;align-items:stretch}.cards img{width:42%;aspect-ratio:auto;height:auto;min-height:124px}.cards a>div{flex:1;padding:10px 14px;align-self:center}h2{font-size:21px}.cards p{font-size:15px;line-height:1.45}}
+@media(max-width:700px){h1{font-size:min(16.5vw,96px)}.top{height:clamp(200px,32svh,320px)}.about{padding:18px 16px 14px;font-size:23px}.about svg{display:none}.cards{grid-template-columns:1fr;gap:10px}.cards>*{flex-direction:row;align-items:stretch}.kind{font-size:19px;margin-bottom:8px}.cards img{width:42%;aspect-ratio:auto;height:auto;min-height:124px}.cards>*>div{flex:1;padding:10px 14px;align-self:center}h3{font-size:21px}.cards p{font-size:15px;line-height:1.45}}
+@media(max-width:1020px){.shelf{grid-template-columns:minmax(0,1fr)}.shelf section+section{border-left:0;margin-left:0;padding-left:0;border-top:1px solid #3a4680;padding-top:16px}}
+@media(min-width:1021px) and (max-width:1400px){.cards{gap:16px}.cards>*>div{padding:12px 13px 14px}.cards p{font-size:14.5px}}
+@media(min-width:701px) and (max-width:1020px){.fit .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards>.row{min-height:150px}}
 </style>
 <div class="about"><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg><p>우리 학교, 공주대학교를<br class="m"> 배경으로 한 게임들이에요.</p><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg></div>
-<main class="cards">
-<a href="#goma"><img src="images/goma.jpg" alt="달밤의 강가에서 등불을 든 곰과 물 위로 떠오른 검은 그림자" width="1280" height="720"><div><h2>고마</h2><p>크눙이와 대학본부를 지키는 디펜스</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a href="#delivery"><img src="images/delivery.jpg" alt="노을 진 거리에서 스쿠터로 배달하는 곰" width="1280" height="720"><div><h2>식기 전에</h2><p>오토바이로 캠퍼스를 달리는 배달 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a href="#ghost"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람" width="1280" height="720"><div><h2>사이렌</h2><p>인사대 괴담으로 만든 공포 게임</p><p class="st">준비 중</p></div></a>
+<main class="shelf">
+<section><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="1.500"/><path d="M8.500 20.500h7M12 16.500v4"/></svg>컴퓨터 권장</h2>
+<div class="cards">
+<a href="#goma"><img src="images/goma.jpg" alt="달밤의 강가에서 등불을 든 곰과 물 위로 떠오른 검은 그림자" width="1280" height="720"><div><h3>고마</h3><p>크눙이와 대학본부를 지키는 디펜스</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
+<a href="#delivery"><img src="images/delivery.jpg" alt="노을 진 거리에서 스쿠터로 배달하는 곰" width="1280" height="720"><div><h3>식기 전에</h3><p>오토바이로 캠퍼스를 달리는 배달 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
+<a href="#ghost"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람" width="1280" height="720"><div><h3>사이렌</h3><p>인사대 괴담으로 만든 공포 게임</p><p class="st">준비 중</p></div></a>
+</div></section>
+<section class="fit"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2" width="11" height="20" rx="2.200"/><path d="M11 18.700h2"/></svg>휴대폰도 가능</h2>
+<div class="cards">
+<a class="row" href="#merge"><img src="images/merge.svg" alt="유리구슬에 담긴 학교 건물들이 통 안에 쌓인 모습" width="1280" height="720"><div><h3>공주대 합치기</h3><p>같은 건물끼리 합쳐 키우는 게임</p><p class="st">준비 중</p></div></a>
+<a class="row" href="#stack"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들" width="1280" height="720"><div><h3>공주대 쌓기</h3><p>건물을 높이 쌓아 올리는 게임</p><p class="st">준비 중</p></div></a>
+</div></section>
 </main>
 </div>
 
@@ -150,6 +166,26 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 </div>
 </article>
 
+<article class="game" id="g-merge" hidden>
+<a class="back" href="#home">← 게임 목록</a>
+<div class="cols">
+<div class="view"><img src="images/merge.svg" alt="유리구슬에 담긴 학교 건물들이 통 안에 쌓인 모습"></div>
+<div class="info"><h2>공주대 합치기</h2><p>같은 공주대 건물끼리 부딪치면 합쳐져서 더 큰 건물이 됩니다. 어디까지 키울 수 있는지 도전해 보세요.</p>
+<span class="play">준비 중</span>
+<dl><dt>장르</dt><dd>퍼즐</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd></dl></div>
+</div>
+</article>
+
+<article class="game" id="g-stack" hidden>
+<a class="back" href="#home">← 게임 목록</a>
+<div class="cols">
+<div class="view"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들"></div>
+<div class="info"><h2>공주대 쌓기</h2><p>공주대 건물을 하나씩 떨어뜨려 높이 쌓아 올리는 게임입니다. 무너지지 않게 어디까지 쌓을 수 있는지 도전해 보세요.</p>
+<span class="play">준비 중</span>
+<dl><dt>장르</dt><dd>쌓기</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd></dl></div>
+</div>
+</article>
+
 <style>
 .end{background:#080d26;text-align:center;padding:20px 20px 24px}
 .end a{display:inline-flex;align-items:center;min-height:52px;padding:4px 32px;background:var(--lamp);color:#111a3e;text-decoration:none;font-size:21px;border-radius:3px}.end a:hover{background:#fff}
@@ -165,7 +201,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     document.getElementById('insta').href = 'https://www.instagram.com/' + encodeURIComponent(site.instagram) + '/';
     document.querySelector('.end').hidden = false;
   }).catch(() => {});
-  // 화면 전환: 주소 끝의 #goma, #delivery, #ghost 로 그 게임의 자세한 화면을 엶
+  // 화면 전환: 주소 끝의 #goma, #delivery, #ghost, #merge, #stack 으로 그 게임의 자세한 화면을 엶
   const home = document.getElementById('home'), games = [...document.querySelectorAll('.game')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 게임마다: 영상, 큰 사진, 작은 사진들. 작은 사진을 누르면 위에 크게
