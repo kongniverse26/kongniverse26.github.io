@@ -7,14 +7,14 @@
    · 챕터를 하는 동안은 게임의 값을 '읽기만' 해서 몇 챕터 · 몇 웨이브 · 이겼는지 졌는지 · 진지 수 · 화면 빠르기(fps)를 같이 보냄. 게임의 값은 하나도 바꾸지 않음
    · 홈 화면에 설치한 앱으로 열면 들어온 곳을 app 으로 적음. 설치한 앱은 주소창이 없으니
      시작 화면 오른쪽 아래 버전 글자를 3초 안에 5번 누르면 그 기기를 세지 않음 (다시 5번 = 되돌림) */
-/* · 다른 게임(식기 전에 · 공주대 쌓기)은 <script async src="stats.js" data-g="sikgi"></script> 처럼 이름을 붙여 넣고,
-     게임이 window.STATS = { play: 시작했나, at: 'home'·'story'·'free'·'play', n: 어디까지 갔나, m: 한 횟수 } 를 채워 두면 읽어 감 */
+/* · 다른 게임(식기 전에 · 공주대 쌓기 · 공주 알밤 지키기)은 <script async src="stats.js" data-g="sikgi"></script> 처럼 이름을 붙여 넣고,
+     게임이 window.STATS = { play: 시작했나, at: 'home'·'story'·'free'·'play'·'solo'·'duo', n: 어디까지 갔나, m: 한 횟수 } 를 채워 두면 읽어 감 */
 (function () {
   'use strict';
   try {
     var API = 'https://goma-stats.kongniverse.workers.dev';   // 통계 서버 주소 — 비우면 아무것도 안 함
     var GAME = 'https://goma.kongniverse.workers.dev';        // 게임(정식판) 주소
-    var ALSO = ['https://sikgi.kongniverse.workers.dev', 'https://stack.kongniverse.workers.dev'];   // 고마 말고 다른 게임들
+    var ALSO = ['https://sikgi.kongniverse.workers.dev', 'https://stack.kongniverse.workers.dev', 'https://bamsaem.kongniverse.workers.dev'];   // 고마 말고 다른 게임들
     if (window.STATS_TEST_ALSO) ALSO = window.STATS_TEST_ALSO;
     var me = document.currentScript, G2 = me && me.getAttribute('data-g') || '';   // 다른 게임이면 그 이름, 사이트와 고마는 빈칸
     if (window.STATS_TEST_API) API = window.STATS_TEST_API;
@@ -178,7 +178,7 @@
       if (n - act > AFK) return false;
       if (n - v.t > IDLE) { v = fresh(v.src); v.game = game && !G2 ? 1 : 0; }
       v.t = n;
-      if (G2) { var X = window.STATS; if (X && X.play) { v.game = 1; v.sec += d; if (X.at === 'story') v.fight += d; } }
+      if (G2) { var X = window.STATS; if (X && X.play) { v.game = 1; v.sec += d; if (X.at === 'story' || X.at === 'duo') v.fight += d; } }
       else if (game) { v.sec += d; if (/\/chapter\//.test(p)) v.fight += d; }
       return true;
     }
