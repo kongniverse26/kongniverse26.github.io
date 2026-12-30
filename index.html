@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kongniverse</title>
-<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror); the phone-friendly group has an upcoming one, 공주대 합치기 (building merge puzzle), and two released ones, 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
+<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror); the phone-friendly group has three released ones, 공주대 합치기 (building merge puzzle with personal and department rankings), 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
 <meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
 <meta name="theme-color" content="#1a2150">
 <meta property="og:type" content="website">
@@ -94,7 +94,7 @@ h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 </div></section>
 <section class="fit"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2" width="11" height="20" rx="2.200"/><path d="M11 18.700h2"/></svg>휴대폰도 가능</h2>
 <div class="cards">
-<a class="row" href="#merge"><img src="images/merge.svg" alt="유리구슬에 담긴 학교 건물들이 통 안에 쌓인 모습" width="1280" height="720"><div><h3>공주대 합치기</h3><p>같은 건물끼리 합쳐 키우는 게임</p><p class="st">준비 중</p></div></a>
+<a class="row" href="#merge"><img src="images/merge.jpg" alt="공주대 건물들이 통 안에 차곡차곡 쌓인 모습" width="1280" height="720"><div><h3>공주대 합치기</h3><p>같은 건물끼리 합쳐 키우는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 <a class="row" href="#stack"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들" width="1280" height="720"><div><h3>공주대 쌓기</h3><p>건물을 높이 쌓아 올리는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 <a class="row" href="#bam"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤" width="1280" height="720"><div><h3>공주 알밤 지키기</h3><p>둘이서 알밤을 깨워 두는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 </div></section>
@@ -172,10 +172,15 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <article class="game" id="g-merge" hidden>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view"><img src="images/merge.svg" alt="유리구슬에 담긴 학교 건물들이 통 안에 쌓인 모습"></div>
-<div class="info"><h2>공주대 합치기</h2><p>같은 공주대 건물끼리 부딪치면 합쳐져서 더 큰 건물이 됩니다. 어디까지 키울 수 있는지 도전해 보세요.</p>
-<span class="play">준비 중</span>
-<dl><dt>장르</dt><dd>퍼즐</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd></dl></div>
+<div class="view"><video class="clip" src="images/merge-play.mp4" poster="images/merge-play.jpg" loop playsinline controls preload="none" aria-label="공주대 합치기 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
+<div class="info"><h2>공주대 합치기</h2><p>같은 공주대 건물끼리 부딪치면 합쳐져서 더 큰 건물이 됩니다. 통이 가득 차기 전에 대학본부까지 키우고, 개인 랭킹과 과별 랭킹에 기록을 남겨 보세요.</p>
+<a class="play" href="https://warr.kongniverse.workers.dev/">게임 실행</a>
+<dl><dt>장르</dt><dd>퍼즐</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>건물 놓기</dt><dd>좌우로 끌어 자리를 잡고 손을 떼기 (컴퓨터는 마우스로 클릭)</dd><dt>랭킹</dt><dd>처음에 과를 고르면 자동으로 기록</dd></dl></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/merge-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="7콤보로 사범관을 처음 지은 화면 크게 보기"><img src="images/merge-build.jpg" alt="7콤보로 사범관을 처음 지은 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="건물들이 연달아 합쳐지는 화면 크게 보기"><img src="images/merge-combo.jpg" alt="건물들이 연달아 합쳐지는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="8콤보로 대학본부를 지은 화면 크게 보기"><img src="images/merge-hq.jpg" alt="8콤보로 대학본부를 지은 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/merge-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
 </div>
 </article>
 
