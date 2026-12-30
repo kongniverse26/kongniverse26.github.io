@@ -61,6 +61,18 @@
     "releasedAt": ""
   },
   {
+    "id": "bam",
+    "title": "공주 알밤 지키기",
+    "description": "시험 전날 밤, 둘이서 쟁반의 양 끝을 하나씩 들고 졸린 공주 알밤을 지키는 게임입니다. 알밤이 이불에 빠져 잠들지 않게 아침까지 버텨 주세요.",
+    "thumbnail": "images/bam.svg",
+    "playUrl": "",
+    "tags": [
+      "2인 협동"
+    ],
+    "status": "개발 중",
+    "releasedAt": ""
+  },
+  {
     "id": "kongju-forest",
     "title": "공주대숲",
     "description": "공주대 캠퍼스를 천천히 걸어 다니며 사람들을 만나고 작은 퀘스트를 해결하는 미니 RPG.",
