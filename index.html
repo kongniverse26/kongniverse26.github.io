@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kongniverse</title>
-<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror); the phone-friendly group has two upcoming ones, 공주대 합치기 (building merge puzzle) and 공주 알밤 지키기 (two-player chestnut balancing), and a released one, 공주대 쌓기 (building stacking with personal and department rankings). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
+<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror); the phone-friendly group has an upcoming one, 공주대 합치기 (building merge puzzle), and two released ones, 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
 <meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
 <meta name="theme-color" content="#1a2150">
 <meta property="og:type" content="website">
@@ -96,7 +96,7 @@ h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 <div class="cards">
 <a class="row" href="#merge"><img src="images/merge.svg" alt="유리구슬에 담긴 학교 건물들이 통 안에 쌓인 모습" width="1280" height="720"><div><h3>공주대 합치기</h3><p>같은 건물끼리 합쳐 키우는 게임</p><p class="st">준비 중</p></div></a>
 <a class="row" href="#stack"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들" width="1280" height="720"><div><h3>공주대 쌓기</h3><p>건물을 높이 쌓아 올리는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a class="row" href="#bam"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤" width="1280" height="720"><div><h3>공주 알밤 지키기</h3><p>둘이서 알밤을 깨워 두는 게임</p><p class="st">준비 중</p></div></a>
+<a class="row" href="#bam"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤" width="1280" height="720"><div><h3>공주 알밤 지키기</h3><p>둘이서 알밤을 깨워 두는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 </div></section>
 </main>
 </div>
@@ -197,10 +197,15 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <article class="game" id="g-bam" hidden>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤"></div>
-<div class="info"><h2>공주 알밤 지키기</h2><p>시험 전날 밤, 둘이서 쟁반의 양 끝을 하나씩 들고 졸린 공주 알밤을 지키는 게임입니다. 알밤이 이불에 빠져 잠들지 않게 아침까지 버텨 주세요.</p>
-<span class="play">준비 중</span>
-<dl><dt>장르</dt><dd>2인 협동</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd></dl></div>
+<div class="view"><video class="clip" src="images/bam-play.mp4" poster="images/bam-play.jpg" loop playsinline controls preload="none" aria-label="공주 알밤 지키기 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
+<div class="info"><h2>공주 알밤 지키기</h2><p>시험 전날 밤, 둘이서 쟁반의 양 끝을 하나씩 들고 졸린 공주 알밤을 지키는 게임입니다. 알밤이 이불에 빠져 잠들지 않게 아침까지 버티고, 팀 랭킹에 기록을 남겨 보세요.</p>
+<a class="play" href="https://bamsaem.kongniverse.workers.dev/">게임 실행</a>
+<dl><dt>장르</dt><dd>2인 협동</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>같이 하기</dt><dd>한 폰으로 둘이, 또는 초대 링크로 각자 폰에서</dd><dt>쟁반 들기</dt><dd>화면을 위아래로 밀기 (컴퓨터는 W, S와 ↑, ↓)</dd><dt>랭킹</dt><dd>끝나고 팀 이름을 써서 올리기</dd></dl></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/bam-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="달 뜬 밤하늘에서 이불 사이로 알밤을 나르는 화면 크게 보기"><img src="images/bam-night.jpg" alt="달 뜬 밤하늘에서 이불 사이로 알밤을 나르는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="새벽 4시, 은행나무 위로 올라가는 화면 크게 보기"><img src="images/bam-dawn.jpg" alt="새벽 4시, 은행나무 위로 올라가는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="아침 9시 시험장에 도착한 화면 크게 보기"><img src="images/bam-arrive.jpg" alt="아침 9시 시험장에 도착한 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="새벽 5시 24분까지 버틴 결과 화면 크게 보기"><img src="images/bam-result.jpg" alt="새벽 5시 24분까지 버틴 결과 화면" loading="lazy"></button></div>
 </div>
 </article>
 
