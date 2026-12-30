@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kongniverse</title>
-<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has two released games, 고마 (tower defense) and 식기 전에 (campus delivery), and an upcoming one, 사이렌 (campus horror); the phone-friendly group has three released ones, 공주대 합치기 (building merge puzzle with personal and department rankings), 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
+<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has three released games, 고마 (tower defense), 식기 전에 (campus delivery) and 사이렌 (campus horror); the phone-friendly group has three released ones, 공주대 합치기 (building merge puzzle with personal and department rankings), 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
 <meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
 <meta name="theme-color" content="#1a2150">
 <meta property="og:type" content="website">
@@ -91,7 +91,7 @@ h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 <div class="cards">
 <a href="#goma"><img src="images/goma.jpg" alt="달밤의 강가에서 등불을 든 곰과 물 위로 떠오른 검은 그림자" width="1280" height="720"><span class="new">신작</span><div><h3>고마</h3><p>크눙이와 대학본부를 지키는 디펜스</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 <a href="#delivery"><img src="images/delivery.jpg" alt="노을 진 거리에서 스쿠터로 배달하는 곰" width="1280" height="720"><span class="new">신작</span><div><h3>식기 전에</h3><p>오토바이로 캠퍼스를 달리는 배달 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a href="#ghost"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람" width="1280" height="720"><span class="new">신작</span><div><h3>사이렌</h3><p>인사대 괴담으로 만든 공포 게임</p><p class="st">준비 중</p></div></a>
+<a href="#ghost"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람" width="1280" height="720"><span class="new">신작</span><div><h3>사이렌</h3><p>인사대 괴담으로 만든 공포 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 </div></section>
 <section class="fit"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2" width="11" height="20" rx="2.200"/><path d="M11 18.700h2"/></svg>휴대폰도 가능</h2>
 <div class="cards">
@@ -159,14 +159,18 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 </div>
 </article>
 
-<!-- 준비되면: 아래 그림을 고마처럼 영상으로 바꾸고, span.play 를 <a class="play" href="게임 주소">게임 실행</a> 으로 바꾸기 -->
 <article class="game" id="g-ghost" hidden>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람"></div>
-<div class="info"><h2>사이렌</h2><p>우리 학교에 떠도는 인사대 괴담을 바탕으로 만든 공포 게임입니다. 밤늦게 인사대에 혼자 남은 학생에게 사이렌 소리가 들려옵니다.</p>
-<span class="play">준비 중</span>
-<dl><dt>장르</dt><dd>3D 스토리 공포</dd></dl></div>
+<div class="view"><video class="clip" src="images/ghost-play.mp4" poster="images/ghost-play.jpg" loop playsinline controls preload="none" aria-label="사이렌 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
+<div class="info"><h2>사이렌</h2><p>우리 학교에 떠도는 인사대 괴담을 바탕으로 만든 공포 게임입니다. 밤늦게 인사대에 혼자 남은 학생에게 사이렌 소리가 들려옵니다. 지어낸 이야기이며, 깜빡이는 화면과 큰 소리가 나옵니다.</p>
+<a class="play" href="https://siren.kongniverse.workers.dev/">게임 실행</a>
+<dl><dt>장르</dt><dd>3D 스토리 공포</dd><dt>기기</dt><dd>컴퓨터, 휴대폰(가로로)</dd><dt>걷기·달리기</dt><dd>W A S D, Shift (휴대폰은 왼쪽 엄지)</dd><dt>둘러보기</dt><dd>마우스 (휴대폰은 화면 밀기)</dd><dt>살펴보기</dt><dd>E (휴대폰은 화면 단추)</dd></dl></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/ghost-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="밤늦은 과방 문 앞에 찾아온 여학생 크게 보기"><img src="images/ghost-door.jpg" alt="밤늦은 과방 문 앞에 찾아온 여학생" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="오래된 졸업사진 속 창문에 흐릿하게 찍힌 사람 크게 보기"><img src="images/ghost-photo.jpg" alt="오래된 졸업사진 속 창문에 흐릿하게 찍힌 사람" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="붉은빛이 새어 나오는 어두운 1층 복도 크게 보기"><img src="images/ghost-hall.jpg" alt="붉은빛이 새어 나오는 어두운 1층 복도" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="열린 109호 문 너머로 보이는 옛 병원 크게 보기"><img src="images/ghost-room.jpg" alt="열린 109호 문 너머로 보이는 옛 병원" loading="lazy"></button></div>
 </div>
 </article>
 
