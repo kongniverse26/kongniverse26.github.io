@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kongniverse</title>
-<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards. The computer-recommended group has three released games, 고마 (tower defense), 식기 전에 (campus delivery) and 사이렌 (campus horror); the phone-friendly group has three released ones, 공주대 합치기 (building merge puzzle with personal and department rankings), 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button.">
+<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards, the phone mini-games first and the computer-recommended games below. The computer-recommended group has three released games, 고마 (tower defense), 식기 전에 (campus delivery) and 사이렌 (campus horror); the phone mini-game group (휴대폰 미니게임) shows this week's top three players on three released ones, 공주대 합치기 (building merge puzzle with personal and department rankings), 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button; the mini-games also list weekly and all-time rankings.">
 <meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
 <meta name="theme-color" content="#1a2150">
 <meta property="og:type" content="website">
@@ -68,24 +68,23 @@ h1{font-size:clamp(56px,min(11vw,14svh),140px);line-height:1}
 .about{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);padding:clamp(22px,3.6svh,38px) 16px clamp(18px,3svh,32px);text-align:center;font-size:clamp(23px,2.5vw,32px);font-weight:700;line-height:1.35}
 .about svg{flex:none;width:clamp(90px,14vw,190px);height:auto}br.m{display:none}@media(max-width:700px){br.m{display:inline}}.about svg:last-child{transform:scaleX(-1)}
 @media(min-width:701px) and (max-height:820px){.cards img{aspect-ratio:2/1!important}}
-.shelf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3.9fr);gap:20px 0;max-width:1440px;margin:0 auto;padding:10px max(3vw,16px) 28px}
-.shelf section+section{border-left:1px solid #3a4680;margin-left:24px;padding-left:24px}
+.shelf{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1440px;margin:0 auto;padding:10px max(3vw,16px) 28px}
+.shelf section+section{border-top:1px solid #3a4680;padding-top:22px}
 .kind{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;line-height:1.3;color:var(--lamp)}.kind svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.fit{display:flex;flex-direction:column}.fit .cards{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
-.cards.cards>.row{flex-direction:row;align-items:stretch}.cards>.row img{width:38%;height:auto;aspect-ratio:auto!important}.cards>.row>div{flex:1;align-self:center;padding:10px 14px}.cards>.row h3{font-size:22px}
-@media(min-width:1181px){.fit .cards{gap:12px}.shelf section{display:flex;flex-direction:column}.shelf .cards{flex:1}.shelf section:not(.fit) .cards img{flex:1 0 auto;height:0;min-height:150px;aspect-ratio:auto!important}.shelf section:not(.fit) .cards>*>div{min-height:138px}.cards>.row>div{padding:4px 14px}.fit .cards>.row img{min-height:86px}}
 @media(min-width:1181px) and (max-height:820px){.top{height:clamp(240px,41svh,340px)}h1{font-size:12svh}.knu{font-size:21px}.about{padding-block:18px 14px}}
 .cards>*{display:flex;flex-direction:column;background:#1b2552;color:inherit;text-decoration:none;border-radius:6px;overflow:hidden}
 .cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}.cards a:hover img{transform:scale(1.04)}.cards a:hover{background:#26336a}
 .cards>*>div{position:relative;padding:12px 18px 16px;background:inherit}
 h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1.55}
-.cards>*{position:relative}.new{position:absolute;left:10px;top:10px;z-index:1;padding:3px 10px;border-radius:4px;background:var(--lamp);color:#111a3e;font-size:15px;font-weight:700;line-height:1.4}@media(max-width:700px){.new{left:5px;top:5px;padding:1px 6px;border-radius:3px;font-size:12px}}@media(min-width:1181px){.row .new{left:5px;top:5px;padding:1px 6px;border-radius:3px;font-size:12px}}
+.cards>*{position:relative}.new{position:absolute;left:10px;top:10px;z-index:1;padding:3px 10px;border-radius:4px;background:var(--lamp);color:#111a3e;font-size:15px;font-weight:700;line-height:1.4}@media(max-width:700px){.new{left:5px;top:5px;padding:1px 6px;border-radius:3px;font-size:12px}}
+.kind small{margin-left:auto;color:var(--soft);font-size:16px;font-weight:400}
+.top3{list-style:none;margin:8px 0 0;padding:0;min-height:102px;font-size:18px;line-height:34px}.top3 li{display:flex;gap:10px}.top3 li+li{border-top:1px solid #2c3870}.top3 li:first-child b,.top3 i{color:var(--lamp)}.top3 i{flex:none;font-style:normal;font-weight:700}.top3 b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.top3 li:not(:first-child) b{font-weight:400}.top3 span{flex:none;font-variant-numeric:tabular-nums}.top3 .say{color:var(--soft)}
+@media(max-width:700px){.cards.cards>.row{flex-direction:column}.cards.cards>.row img{width:100%;min-height:0;aspect-ratio:2/1}.cards.cards>.row>div{padding:12px 16px 14px;align-self:stretch}.row h3{font-size:24px}.fit .cards{gap:16px}.row .new{left:10px;top:10px;padding:3px 10px;border-radius:4px;font-size:15px}}
+@media(min-width:701px) and (max-width:1000px){.fit .cards{gap:12px}.cards.cards>.row>div{padding:12px 12px 14px}.top3{font-size:15px;letter-spacing:-.03em}.top3 li{gap:6px}.top3 span{font-size:14px}}
 .st{color:var(--soft)}.st.on{color:var(--lamp)}
-@media(max-width:700px){h1{font-size:min(16.5vw,96px)}.top{height:clamp(200px,32svh,320px)}.about{padding:18px 16px 14px;font-size:23px}.about svg{display:none}.cards{grid-template-columns:1fr;gap:10px}.cards>*{flex-direction:row;align-items:stretch}.kind{font-size:19px;margin-bottom:8px}.cards img{width:42%;aspect-ratio:auto;height:auto;min-height:124px}.cards>*>div{flex:1;padding:10px 14px;align-self:center}h3{font-size:21px}.cards p{font-size:15px;line-height:1.45}}
-@media(max-width:1180px){.shelf{grid-template-columns:minmax(0,1fr)}.shelf section+section{border-left:0;margin-left:0;padding-left:0;border-top:1px solid #3a4680;padding-top:16px}}
+@media(max-width:700px){h1{font-size:min(16.5vw,96px)}.top{height:clamp(200px,32svh,320px)}.about{padding:16px 16px 12px;font-size:18px;line-height:1.5}.about svg{display:none}.cards{grid-template-columns:1fr;gap:10px}.cards>*{flex-direction:row;align-items:stretch}.kind{font-size:19px;margin-bottom:8px}.cards img{width:42%;aspect-ratio:auto;height:auto;min-height:124px}.cards>*>div{flex:1;padding:10px 14px;align-self:center}h3{font-size:21px}.cards p{font-size:15px;line-height:1.45}}
 @media(min-width:1181px) and (max-width:1400px){.cards{gap:16px}.cards>*>div{padding:12px 13px 14px}.cards p{font-size:14.5px}}
-@media(min-width:701px) and (max-width:1180px){.fit .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.cards>.row{flex-direction:column}.cards>.row img{width:100%;aspect-ratio:16/9!important}.cards>.row>div{flex:1;align-self:stretch;padding:12px 18px 16px}}
 </style>
 <div class="about"><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg><p>우리 학교, 공주대학교를<br class="m"> 배경으로 한 게임들이에요.</p><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg></div>
 <style>
@@ -95,17 +94,17 @@ h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 </style>
 <p class="keep" id="keep"><a href="#shortcut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span id="keeptext">공니버스 홈 화면에 추가</span></a></p>
 <main class="shelf">
+<section class="fit"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2" width="11" height="20" rx="2.200"/><path d="M11 18.700h2"/></svg>휴대폰 미니게임<small>이번 주 순위</small></h2>
+<div class="cards">
+<a class="row" href="#merge"><img src="images/merge.jpg" alt="공주대 건물들이 통 안에 차곡차곡 쌓인 모습" width="1280" height="720"><span class="new">신작</span><div><h3>공주대 합치기</h3><ol class="top3" data-top="merge" aria-label="이번 주 1등부터 3등"></ol></div></a>
+<a class="row" href="#stack"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들" width="1280" height="720"><span class="new">신작</span><div><h3>공주대 쌓기</h3><ol class="top3" data-top="stack" aria-label="이번 주 1등부터 3등"></ol></div></a>
+<a class="row" href="#bam"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤" width="1280" height="720"><span class="new">신작</span><div><h3>공주 알밤 지키기</h3><ol class="top3" data-top="bam" aria-label="이번 주 1등부터 3등"></ol></div></a>
+</div></section>
 <section><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="1.500"/><path d="M8.500 20.500h7M12 16.500v4"/></svg>컴퓨터 권장</h2>
 <div class="cards">
 <a href="#goma"><img src="images/goma.jpg" alt="달밤의 강가에서 등불을 든 곰과 물 위로 떠오른 검은 그림자" width="1280" height="720"><span class="new">신작</span><div><h3>고마</h3><p>크눙이와 대학본부를 지키는 디펜스</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 <a href="#delivery"><img src="images/delivery.jpg" alt="노을 진 거리에서 스쿠터로 배달하는 곰" width="1280" height="720"><span class="new">신작</span><div><h3>식기 전에</h3><p>오토바이로 캠퍼스를 달리는 배달 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 <a href="#ghost"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람" width="1280" height="720"><span class="new">신작</span><div><h3>사이렌</h3><p>인사대 괴담으로 만든 공포 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-</div></section>
-<section class="fit"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2" width="11" height="20" rx="2.200"/><path d="M11 18.700h2"/></svg>휴대폰도 가능</h2>
-<div class="cards">
-<a class="row" href="#merge"><img src="images/merge.jpg" alt="공주대 건물들이 통 안에 차곡차곡 쌓인 모습" width="1280" height="720"><span class="new">신작</span><div><h3>공주대 합치기</h3><p>같은 건물끼리 합쳐 키우는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a class="row" href="#stack"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들" width="1280" height="720"><span class="new">신작</span><div><h3>공주대 쌓기</h3><p>건물을 높이 쌓아 올리는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a class="row" href="#bam"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤" width="1280" height="720"><span class="new">신작</span><div><h3>공주 알밤 지키기</h3><p>둘이서 알밤을 깨워 두는 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
 </div></section>
 </main>
 </div>
@@ -130,6 +129,18 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 .pc{display:none;margin-top:18px;padding:16px 18px;border-radius:6px;background:#1b2552}
 @media(hover:none) and (pointer:coarse){.pc{display:block}}
 @media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}.info,.shots{grid-column:1;grid-row:auto}.info h2{font-size:32px}.shots{order:2}.play{margin:16px 0}}
+.ranks{margin-top:36px;padding-top:24px;border-top:1px solid #3a4680}
+.ranks header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:16px}.ranks h3{font-size:30px}
+.pick{display:flex;gap:4px;padding:4px;border-radius:6px;background:#1b2552}.pick button{min-height:44px;min-width:84px;padding:0 18px;border:0;border-radius:4px;background:none;color:var(--soft);font:700 17px "Gowun Batang",serif;cursor:pointer}.pick button:hover{color:#fff}.pick button[aria-pressed=true]{background:var(--lamp);color:#111a3e}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.boards h4{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-size:22px;line-height:1.4;color:var(--lamp)}.boards h4 span{color:var(--soft);font-size:16px;font-weight:400}
+.boards p{color:var(--soft);font-size:15px}
+.boards ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #3a4680}
+.boards li{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 8px;border-bottom:1px solid #26336a}
+.boards li>i{flex:none;width:34px;font-style:normal;font-size:18px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.boards .t{background:#1b2552}.boards .t>i,.boards .t>span{color:var(--lamp)}
+.boards li>div{flex:1;line-height:1.35}.boards li b,.boards li small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.boards li small{color:var(--soft);font-size:14px}
+.boards li>span{flex:none;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.ranks{margin-top:26px;padding-top:20px}.ranks h3{font-size:25px}.boards{grid-template-columns:minmax(0,1fr);gap:30px}.boards li{gap:10px;padding:6px 4px}.boards li>i{width:28px}.boards li>span{font-size:16px;letter-spacing:-.02em}}
 </style>
 <article class="game" id="g-goma" hidden>
 <a class="back" href="#home">← 게임 목록</a>
@@ -192,6 +203,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <button type="button" aria-pressed="false" aria-label="8콤보로 대학본부를 지은 화면 크게 보기"><img src="images/merge-hq.jpg" alt="8콤보로 대학본부를 지은 화면" loading="lazy"></button>
 <button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/merge-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
 </div>
+<section class="ranks" data-rank="merge" aria-label="랭킹"></section>
 </article>
 
 <article class="game" id="g-stack" hidden>
@@ -207,6 +219,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <button type="button" aria-pressed="false" aria-label="지구가 내려다보이는 우주에서 완벽하게 쌓은 화면 크게 보기"><img src="images/stack-space.jpg" alt="지구가 내려다보이는 우주에서 완벽하게 쌓은 화면" loading="lazy"></button>
 <button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/stack-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
 </div>
+<section class="ranks" data-rank="stack" aria-label="랭킹"></section>
 </article>
 
 <article class="game" id="g-bam" hidden>
@@ -222,6 +235,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <button type="button" aria-pressed="false" aria-label="아침 9시 시험장에 도착한 화면 크게 보기"><img src="images/bam-arrive.jpg" alt="아침 9시 시험장에 도착한 화면" loading="lazy"></button>
 <button type="button" aria-pressed="false" aria-label="새벽 5시 24분까지 버틴 결과 화면 크게 보기"><img src="images/bam-result.jpg" alt="새벽 5시 24분까지 버틴 결과 화면" loading="lazy"></button></div>
 </div>
+<section class="ranks" data-rank="bam" aria-label="랭킹"></section>
 </article>
 
 <!-- 바로가기 만드는 법: kongniverse26.github.io/#shortcut -->
@@ -407,6 +421,68 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     addEventListener('popstate', () => { if (!location.hash) show(); });
     // 안드로이드에서 '크롬으로 열기'로 넘어온 경우 (이 방식은 # 을 못 넘김)
     if (/[?&]s=out(&|$)/.test(location.search) && !location.hash) location.hash = 'shortcut';
+  }
+  // 랭킹: 휴대폰 미니게임의 순위를 게임 서버에서 읽어 옴 (읽기만 함). 첫 화면 카드에는 이번 주 1~3등, 자세한 화면에는 이번 주와 역대
+  {
+    const SHOW = 10;   // 자세한 화면에 보여 줄 등수
+    // 알밤 지키기의 높이(m)를 시각으로: 밤 9시에 시작해 1m 에 2분 (게임의 js/clock.js 와 같음)
+    const clock = (m, short) => {
+      const end = m > 0 && m % 360 === 0, day = end ? m / 360 : Math.floor(m / 360) + 1, t = end ? 540 : (1260 + (m % 360) * 2) % 1440, h = Math.floor(t / 60), min = t % 60;
+      return (day > 1 ? day + '일차 ' : '') + (h >= 21 || h === 0 ? '밤' : h <= 6 ? '새벽' : '아침') + ' ' + (h % 12 || 12) + (short ? ':' + String(min).padStart(2, '0') : '시' + (min ? ' ' + min + '분' : ''));
+    };
+    const GAMES = {
+      merge: { url: 'https://warr.kongniverse.workers.dev/api/board', value: (n) => n.toLocaleString() + '점', group: ['depts', '과별'] },
+      stack: { url: 'https://stack.kongniverse.workers.dev/api/board', value: (n) => n.toLocaleString() + '층', group: ['depts', '과별'] },
+      bam: { url: 'https://bamsaem.kongniverse.workers.dev/rank?board', value: clock, group: ['teams', '팀'] },
+    };
+    // 이름은 플레이어가 쓴 글자라서 항상 textContent 로만 넣음
+    const el = (tag, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+    const timeLeft = (ms) => { const min = Math.max(0, Math.floor(ms / 60000)), h = Math.floor(min / 60); return '마감까지 ' + (h >= 24 ? Math.floor(h / 24) + '일 ' + h % 24 + '시간' : h ? h + '시간 ' + min % 60 + '분' : min ? min + '분' : '1분도 안 남음'); };
+    for (const [key, g] of Object.entries(GAMES)) {
+      const card = document.querySelector('[data-top=' + key + ']'), box = document.querySelector('[data-rank=' + key + ']');
+      const head = el('header'), pick = el('div', '', 'pick'), boards = el('div', '', 'boards');
+      let data = null, at = 0, busy = false, tab = 'people';
+      const tabs = [['people', '개인'], g.group].map(([id, name]) => {
+        const b = el('button', name); b.type = 'button';
+        b.addEventListener('click', () => { tab = id; paint(); }); pick.append(b); return [id, b];
+      });
+      head.append(el('h3', '랭킹'), pick); box.append(head, boards);
+      const board = (when, title) => {
+        const part = el('div'), h = el('h4', title), list = el('ol'), rows = data[when][tab];
+        if (when === 'week') h.append(el('span', timeLeft(data.left - (Date.now() - at))));
+        part.append(h, el('p', tab === 'depts' ? '과마다 상위 ' + data[when].top + '명의 기록을 더했어요' : (tab === 'teams' ? '팀마다 ' : '각자의 ') + (when === 'week' ? '이번 주 ' : '') + '최고 기록이에요'));
+        if (!rows.length) { part.append(el('p', when === 'week' ? '아직 이번 주 기록이 없어요. 첫 1등이 되어 보세요!' : '아직 기록이 없어요. 첫 기록을 남겨 보세요!')); return part; }
+        rows.slice(0, SHOW).forEach((x, i) => {
+          const li = el('li', '', i < 3 ? 't' : ''), mid = el('div'), sub = tab === 'depts' ? x.players + '명 참여' : x.dept;
+          mid.append(el('b', tab === 'depts' ? x.dept : x.name)); if (sub) mid.append(el('small', sub));
+          li.append(el('i', i + 1), mid, el('span', g.value(tab === 'depts' ? x.score : x.best))); list.append(li);
+        });
+        part.append(list);
+        return part;
+      };
+      const paint = () => {
+        for (const [id, b] of tabs) b.setAttribute('aria-pressed', id === tab);
+        if (!data) {
+          const text = busy ? '순위를 불러오는 중…' : '순위를 불러오지 못했어요';
+          card.replaceChildren(el('li', text, 'say')); boards.replaceChildren(el('p', busy ? text : text + '. 잠시 뒤에 다시 열어 주세요')); return;
+        }
+        const top = data.week.people.slice(0, 3);
+        card.replaceChildren(...(top.length ? top.map((x, i) => { const li = el('li'); li.append(el('i', i + 1 + '등'), el('b', x.name), el('span', g.value(x.best, true))); return li; }) : [el('li', '이번 주 첫 1등이 되어 보세요!', 'say')]));
+        boards.replaceChildren(board('week', '주간 랭킹'), board('all', '역대 랭킹'));
+      };
+      const load = async () => {
+        if (busy || (data && Date.now() - at < 300000)) return;
+        busy = true; if (!data) paint();
+        try {
+          const res = await fetch(g.url, { signal: AbortSignal.timeout?.(8000) }), d = await res.json();
+          if (!res.ok || !d.week || !d.all) throw 0;
+          data = d; at = Date.now();
+        } catch { /* 전에 읽은 순위가 있으면 그대로 둠 */ }
+        busy = false; paint();
+      };
+      load();
+      addEventListener('hashchange', () => { if (!location.hash || location.hash === '#home' || location.hash === '#' + key) load(); });
+    }
   }
   // 별: 처음에 뿌려 두고, 하늘을 누르면 하나씩 더
   const sky = document.getElementById('sky'), stars = document.getElementById('stars');
