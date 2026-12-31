@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="공니버스">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
 <style>
@@ -86,6 +88,12 @@ h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 @media(min-width:701px) and (max-width:1180px){.fit .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.cards>.row{flex-direction:column}.cards>.row img{width:100%;aspect-ratio:16/9!important}.cards>.row>div{flex:1;align-self:stretch;padding:12px 18px 16px}}
 </style>
 <div class="about"><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg><p>우리 학교, 공주대학교를<br class="m"> 배경으로 한 게임들이에요.</p><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg></div>
+<style>
+.keep{padding:0 16px 20px;text-align:center}
+.keep a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:4px 20px;border:1px solid var(--lamp);border-radius:4px;color:var(--lamp);font-weight:700;line-height:1.35;text-decoration:none}.keep a:hover{background:#26336a}
+.keep svg{flex:none;width:22px;height:22px}
+</style>
+<p class="keep" id="keep"><a href="#shortcut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span><span class="where">홈 화면</span>에 바로가기 만들기</span></a></p>
 <main class="shelf">
 <section><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="1.500"/><path d="M8.500 20.500h7M12 16.500v4"/></svg>컴퓨터 권장</h2>
 <div class="cards">
@@ -219,6 +227,42 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 </div>
 </article>
 
+<!-- 바로가기 만드는 법: kongniverse26.github.io/#shortcut -->
+<style>
+.how{max-width:680px}.how h2{font-size:32px;line-height:1.25;margin:4px 0 8px}
+.how details{margin-top:14px;background:#1b2552;border-radius:6px}
+.how summary{display:flex;align-items:center;min-height:56px;padding:8px 20px;color:var(--lamp);font-size:20px;font-weight:700;cursor:pointer;list-style:none}.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400}.how details[open] summary::after{content:"\2212"}
+.how summary:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.how ol{margin:0;padding:0 20px 18px 44px}.how li{padding:5px 0}.how li::marker{color:var(--lamp)}
+.how b{color:#fff}.how li svg{width:21px;height:21px;vertical-align:-4px;fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.out{margin-top:18px;padding:16px 20px 18px;border:1px solid var(--lamp);border-radius:6px}
+.out .play{width:100%;margin:12px 0 0;min-height:52px;border:0;font-family:inherit;cursor:pointer}
+#outmsg{color:var(--soft);font-size:15px;overflow-wrap:anywhere;user-select:text}#outmsg:not(:empty){margin-top:10px}
+</style>
+<article class="game how" id="g-shortcut" hidden>
+<a class="back" href="#home">← 게임 목록</a>
+<h2>바로가기 만들기</h2>
+<p><span class="where">홈 화면</span>에 공니버스를 두면 인스타를 거치지 않고 바로 들어올 수 있어요.</p>
+<!-- 인스타·카톡 안에서 열었을 때만 보임 -->
+<div class="out" id="out" hidden><p id="outtext"></p><button type="button" class="play" id="outgo"></button><p id="outmsg" role="status"></p></div>
+<details data-on="ios"><summary>아이폰 (사파리)</summary><ol>
+<li><b>공유</b> 버튼 <svg viewBox="0 0 24 24" role="img" aria-label="위쪽 화살표가 있는 네모"><path d="M8 10H6v11h12V10h-2M12 15V3M8.500 6.500L12 3l3.500 3.500"/></svg> 누르기<br>안 보이면 <b>···</b> 안에 있어요.</li>
+<li>아래로 내려 <b>홈 화면에 추가</b> 누르기</li>
+<li>오른쪽 위 <b>추가</b> 누르기</li></ol></details>
+<details data-on="samsung"><summary>갤럭시 (삼성 인터넷)</summary><ol>
+<li>아래쪽 메뉴 <b>☰</b> 누르기</li>
+<li><b>현재 페이지 추가</b> 누르기</li>
+<li><b>홈 화면</b>을 고르고 <b>추가</b> 누르기</li></ol></details>
+<details data-on="android"><summary>안드로이드 (크롬)</summary><ol>
+<li>오른쪽 위 <b>⋮</b> 누르기</li>
+<li><b>홈 화면에 추가</b> 누르기</li>
+<li><b>추가</b> 누르기<br><b>바로가기 만들기</b>가 나오면 그걸 고르세요.</li></ol></details>
+<details data-on="pc"><summary>컴퓨터</summary><ol>
+<li>인터넷 창을 조금 줄여 바탕화면이 보이게 하기</li>
+<li>주소 <b>왼쪽의 작은 아이콘</b>을 바탕화면으로 끌어다 놓기</li></ol></details>
+</article>
+
 <style>
 .end{background:#080d26;text-align:center;padding:20px 20px 24px}
 .end a{display:inline-flex;align-items:center;min-height:52px;padding:4px 32px;background:var(--lamp);color:#111a3e;text-decoration:none;font-size:21px;border-radius:3px}.end a:hover{background:#fff}
@@ -234,7 +278,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     document.getElementById('insta').href = 'https://www.instagram.com/' + encodeURIComponent(site.instagram) + '/';
     document.querySelector('.end').hidden = false;
   }).catch(() => {});
-  // 화면 전환: 주소 끝의 #goma, #delivery, #ghost, #merge, #stack, #bam 으로 그 게임의 자세한 화면을 엶
+  // 화면 전환: 주소 끝의 #goma, #delivery, #ghost, #merge, #stack, #bam, #shortcut(바로가기 만드는 법) 으로 그 게임의 자세한 화면을 엶
   const home = document.getElementById('home'), games = [...document.querySelectorAll('.game')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 게임마다: 영상, 큰 사진, 작은 사진들. 작은 사진을 누르면 위에 크게
@@ -269,6 +313,43 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
   };
   addEventListener('hashchange', show);
   show();
+  // 바로가기 만드는 법
+  {
+    const ua = navigator.userAgent, id = (x) => document.getElementById(x), web = 'kongniverse26.github.io/';
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+    const kakao = /KAKAOTALK/i.test(ua), inapp = kakao || /Instagram|FBAN|FBAV|everytime|NAVER\(|; wv\)/i.test(ua);
+    // 쓰는 기기의 방법만 펼쳐 둠
+    const on = ios ? 'ios' : /SamsungBrowser/.test(ua) ? 'samsung' : android ? 'android' : 'pc';
+    const mine = document.querySelector('.how [data-on=' + on + ']'); mine.open = true; id('out').after(mine);
+    // 휴대폰은 '홈 화면', 컴퓨터는 '바탕화면'
+    if (on === 'pc') for (const w of document.querySelectorAll('.where')) w.textContent = '바탕화면';
+    // 이미 홈 화면에서 앱처럼 열었으면 안내 단추를 숨김
+    if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) id('keep').hidden = true;
+    // 인스타·카톡 안의 창에서는 바로가기를 만들 수 없어서 바깥 인터넷 앱으로 보냄
+    if (inapp && (ios || android)) {
+      const direct = kakao || android;
+      id('out').hidden = false;
+      id('outtext').textContent = direct ? '지금 이 창에서는 만들 수 없어요. 먼저 인터넷 앱으로 열어 주세요.'
+        : '지금 이 창에서는 만들 수 없어요. 화면 위쪽 ··· 에서 ‘외부 브라우저에서 열기’를 누르거나, 링크를 복사해 사파리에 붙여 넣어 주세요.';
+      id('outgo').textContent = direct ? '인터넷 앱으로 열기' : '링크 복사';
+      id('outgo').addEventListener('click', async () => {
+        const to = 'https://' + web + '#shortcut';
+        if (kakao) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(to); return; }
+        if (android) { location.href = 'intent://' + web + '?s=out#Intent;scheme=https;package=com.android.chrome;end'; return; }
+        try { await navigator.clipboard.writeText(to); id('outmsg').textContent = '복사했어요. 사파리 주소창에 붙여 넣어 주세요.'; }
+        catch { id('outmsg').textContent = '아래 주소를 길게 눌러 복사해 주세요. ' + to; }
+      });
+    }
+    // 안내를 보는 동안 주소를 첫 화면 주소로 바꿔 둠: 이대로 바로가기를 만들어도 첫 화면이 열림 (?s=home 은 통계에서 바로가기로 온 사람 표시)
+    // 통계(stats.js)가 원래 주소를 읽은 뒤에 바꾸도록 load 를 기다림
+    const clean = () => { if (location.hash === '#shortcut') history.replaceState(null, '', '/?s=home'); };
+    let ready = document.readyState === 'complete';
+    addEventListener('load', () => { ready = true; clean(); });
+    addEventListener('hashchange', () => { if (ready) clean(); });
+    addEventListener('popstate', () => { if (!location.hash) show(); });
+    // 안드로이드에서 '인터넷 앱으로 열기'로 넘어온 경우 (이 방식은 # 을 못 넘김)
+    if (/[?&]s=out(&|$)/.test(location.search) && !location.hash) location.hash = 'shortcut';
+  }
   // 휴대폰: 컴퓨터에서 열 링크 복사 (?s=pc 는 통계에서 이 링크로 온 사람을 따로 세는 표시)
   const link = 'https://kongniverse26.github.io/?s=pc#goma', copied = document.getElementById('copied');
   document.getElementById('copy').addEventListener('click', async () => {
