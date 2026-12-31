@@ -12,8 +12,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="kongniverse">
 <meta property="og:description" content="KNU Story, by H.">
-<meta property="og:url" content="__SITE_URL__/">
-<meta property="og:image" content="__SITE_URL__/images/og-home.png">
+<meta property="og:url" content="https://kongniverse26.github.io/">
+<meta property="og:image" content="https://kongniverse26.github.io/images/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -323,7 +323,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     // 휴대폰에서는 「게임 실행」 대신 「게임 설치」: 게임마다 있는 설치 화면(install.html)을 엶. 컴퓨터는 그대로 바로 실행
     if (ios || android) for (const a of document.querySelectorAll('.info a.play')) {
       // 설치한 공니버스 안에서는 게임을 설치할 수 없어서, 안드로이드는 크롬으로 내보내고 아이폰은 나가는 법을 보여 줌(app=1)
-      const page = a.href + 'install.html', to = !app ? page : ios ? page + '?app=1' : 'intent://' + page.slice(8) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(page) + ';end';
+      const page = a.href + 'install.html', to = !app ? page : ios ? page + '?app=1' : 'intent://' + page.slice(8) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(page + '?app=1') + ';end';
       a.textContent = '게임 설치';
       a.addEventListener('click', (e) => { e.preventDefault(); location.href = to; });
     }
