@@ -244,9 +244,6 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <a class="back" href="#home">← 게임 목록</a>
 <h2>바로가기 만들기</h2>
 <p><span class="where">홈 화면</span>에 공니버스를 두면 인스타를 거치지 않고 바로 들어올 수 있어요.</p>
-<!-- 크롬이 허락했을 때만 보임: 누르면 바로 설치 창 -->
-<div class="out" id="quick" hidden><button type="button" class="play" id="quickgo" style="margin:0">바로 만들기</button></div>
-<p id="made" role="status" hidden>만들었어요. 홈 화면에서 공니버스를 찾아보세요. 안 보이면 앱 목록에 있어요.</p>
 <!-- 인스타·카톡 안에서 열었을 때만 보임 -->
 <div class="out" id="out" hidden><p id="outtext"></p><button type="button" class="play" id="outgo"></button><p id="outmsg" role="status"></p></div>
 <details data-on="ios"><summary>아이폰 (사파리)</summary><ol>
@@ -259,7 +256,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <details data-on="android"><summary>안드로이드 (크롬)</summary><ol>
 <li>오른쪽 위 <b>⋮</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
 <li>메뉴를 아래로 내려 <b>설치 및 바로가기 만들기</b> 누르기<br>폰에 따라 <b>홈 화면에 추가</b>로 나와요.</li>
-<li><b>설치</b>나 <b>추가</b> 누르기</li></ol></details>
+<li><b>바로가기 만들기</b> 고르기<br><b>설치</b>는 안 되는 폰이 있어요.</li></ol></details>
 <details data-on="pc"><summary>컴퓨터</summary><ol>
 <li>인터넷 창을 조금 줄여 바탕화면이 보이게 하기</li>
 <li>주소 <b>왼쪽의 작은 아이콘</b>을 바탕화면으로 끌어다 놓기</li></ol></details>
@@ -326,16 +323,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     // 휴대폰은 '홈 화면', 컴퓨터는 '바탕화면'
     if (on === 'pc') for (const w of document.querySelectorAll('.where')) w.textContent = '바탕화면';
     // 이미 홈 화면에서 앱처럼 열었으면 안내 단추를 숨김
-    if (navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches) id('keep').hidden = true;
-    // 안드로이드 크롬: 조건(한 번 누름 + 30초 보기)이 되면 브라우저가 이 신호를 줌 → 단추 한 번으로 설치 창을 띄움. 신호가 없으면 아래 안내를 그대로 씀
-    let ask = null;
-    const quick = async () => { const e = ask; ask = null; id('quick').hidden = true; e.prompt(); await e.userChoice; };
-    if (android) {
-      addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; id('quick').hidden = false; });
-      addEventListener('appinstalled', () => { ask = null; id('quick').hidden = true; id('keep').hidden = true; id('made').hidden = false; });
-      id('keep').addEventListener('click', (e) => { if (ask) { e.preventDefault(); quick(); } });
-      id('quickgo').addEventListener('click', () => { if (ask) quick(); });
-    }
+    if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) id('keep').hidden = true;
     // 인스타·카톡 안의 창에서는 바로가기를 만들 수 없어서 바깥 브라우저로 보냄 (카톡은 기본 브라우저, 그 밖의 안드로이드 앱은 크롬)
     if (inapp && (ios || android)) {
       id('out').hidden = false;
