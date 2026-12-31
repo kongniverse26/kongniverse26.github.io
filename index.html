@@ -93,7 +93,7 @@ h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1
 .keep a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:4px 20px;border:1px solid var(--lamp);border-radius:4px;color:var(--lamp);font-weight:700;line-height:1.35;text-decoration:none}.keep a:hover{background:#26336a}
 .keep svg{flex:none;width:22px;height:22px}
 </style>
-<p class="keep" id="keep"><a href="#shortcut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span><span class="where">홈 화면</span>에 바로가기 만들기</span></a></p>
+<p class="keep" id="keep"><a href="#shortcut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span id="keeptext">공니버스 홈 화면에 추가</span></a></p>
 <main class="shelf">
 <section><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="1.500"/><path d="M8.500 20.500h7M12 16.500v4"/></svg>컴퓨터 권장</h2>
 <div class="cards">
@@ -233,27 +233,33 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 .how summary:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
 .how ol{margin:0;padding:0 20px 18px 44px}.how li{padding:5px 0}.how li::marker{color:var(--lamp)}
 .how b{color:#fff}.how li svg{width:21px;height:21px;vertical-align:-4px;fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pic{display:flex;align-items:center;gap:8px;margin:8px 0}.pic i{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px;border-radius:10px;background:#eef1f8;color:#111a3e;font-style:normal;font-weight:700;line-height:1.2}.pic em{font-style:normal}.pic .wide{flex:1;justify-content:space-between}.pic .blue{background:#0a6cff;color:#fff}.how .pic svg{width:21px;height:21px;vertical-align:0;stroke:#111a3e}
+.out .play:disabled{background:#26336a;color:var(--soft)}
 .out{margin-top:18px;padding:16px 20px 18px;border:1px solid var(--lamp);border-radius:6px}
 .out .play{width:100%;margin:12px 0 0;min-height:52px;border:0;font-family:inherit;cursor:pointer}
+#outcopy{width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--lamp);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
 #outmsg{color:var(--soft);font-size:15px;overflow-wrap:anywhere;user-select:text}#outmsg:not(:empty){margin-top:10px}
 </style>
 <article class="game how" id="g-shortcut" hidden>
 <a class="back" href="#home">← 게임 목록</a>
-<h2>바로가기 만들기</h2>
+<h2 id="addtitle">공니버스 홈 화면에 추가</h2>
 <p><span class="where">홈 화면</span>에 공니버스를 두면 인스타를 거치지 않고 바로 들어올 수 있어요.</p>
+<!-- 안드로이드에서만 보임: 누르면 휴대폰의 설치 창이 뜸 -->
+<div class="out" id="add" hidden><p id="addtext" role="status"></p><button type="button" class="play" id="addgo"></button></div>
 <!-- 인스타·카톡 안에서 열었을 때만 보임 -->
-<div class="out" id="out" hidden><p id="outtext"></p><button type="button" class="play" id="outgo"></button><p id="outmsg" role="status"></p></div>
+<div class="out" id="out" hidden><p id="outtext"></p><button type="button" class="play" id="outgo"></button><p id="outmsg" role="status"></p><button type="button" id="outcopy" hidden>링크 복사</button></div>
 <details data-on="ios"><summary>아이폰 (사파리)</summary><ol>
-<li><b>공유</b> 버튼 <svg viewBox="0 0 24 24" role="img" aria-label="위쪽 화살표가 있는 네모"><path d="M8 10H6v11h12V10h-2M12 15V3M8.500 6.500L12 3l3.500 3.500"/></svg> 누르기<br>안 보이면 <b>···</b> 안에 있어요.</li>
-<li>아래로 내려 <b>홈 화면에 추가</b> → <b>추가</b></li></ol></details>
+<li>사파리 아래쪽 <b>···</b> 누르고 <b>공유</b> 누르기<span class="pic"><i>···</i><em>→</em><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H6v11h12V10h-2M12 15V3M8.500 6.500L12 3l3.500 3.500"/></svg>공유</i></span>공유 버튼이 바로 보이면 그것만 누르면 돼요.</li>
+<li>아래로 내려 <b>홈 화면에 추가</b> 누르기<span class="pic"><i class="wide">홈 화면에 추가<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg></i></span>안 보이면 <b>더 보기</b>를 눌러 보세요.</li>
+<li>오른쪽 위 <b>추가</b> 누르기<span class="pic"><i class="blue">추가</i></span></li></ol></details>
 <details data-on="samsung"><summary>갤럭시 (삼성 인터넷)</summary><ol>
-<li>오른쪽 아래 <b>☰</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
+<li>메뉴 <b>☰</b> 또는 <b>⋮</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
 <li><b>현재 페이지 추가</b> 누르기<br>없으면 <b>도구</b> 안에 있어요. 폰이 쉬운 사용 모드면 안 보여요.</li>
-<li><b>홈 화면</b>을 고르고 <b>추가</b> 누르기</li></ol></details>
+<li><b>웹 앱으로 설치</b> 고르기<br>없거나 안 되면 <b>홈 화면</b> → <b>추가</b></li></ol></details>
 <details data-on="android"><summary>안드로이드 (크롬)</summary><ol>
 <li>오른쪽 위 <b>⋮</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
 <li>메뉴를 아래로 내려 <b>설치 및 바로가기 만들기</b> 누르기<br>폰에 따라 <b>홈 화면에 추가</b>로 나와요.</li>
-<li><b>바로가기 만들기</b> 고르기<br><b>설치</b>는 안 되는 폰이 있어요.</li></ol></details>
+<li><b>설치</b> 고르기<br>설치가 안 되는 폰이면 <b>바로가기 만들기</b></li></ol></details>
 <details data-on="pc"><summary>컴퓨터</summary><ol>
 <li>인터넷 창을 조금 줄여 바탕화면이 보이게 하기</li>
 <li>주소 <b>왼쪽의 작은 아이콘</b>을 바탕화면으로 끌어다 놓기</li></ol></details>
@@ -313,35 +319,84 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
   {
     const ua = navigator.userAgent, id = (x) => document.getElementById(x), web = 'kongniverse26.github.io/';
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
-    const kakao = /KAKAOTALK/i.test(ua), inapp = kakao || /Instagram|FBAN|FBAV|everytime|NAVER\(|; wv\)/i.test(ua);
+    const kakao = /KAKAOTALK/i.test(ua), inapp = kakao || /Instagram|Barcelona|FBAN|FBAV|everytime|NAVER\(|; wv\)/i.test(ua);
+    const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;   // 홈 화면에서 앱처럼 연 것
     // 휴대폰에서는 「게임 실행」 대신 「게임 설치」: 게임마다 있는 설치 화면(install.html)을 엶. 컴퓨터는 그대로 바로 실행
     if (ios || android) for (const a of document.querySelectorAll('.info a.play')) {
-      const to = a.href + 'install.html';
+      // 설치한 공니버스 안에서는 게임을 설치할 수 없어서, 안드로이드는 크롬으로 내보내고 아이폰은 나가는 법을 보여 줌(app=1)
+      const page = a.href + 'install.html', to = !app ? page : ios ? page + '?app=1' : 'intent://' + page.slice(8) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(page) + ';end';
       a.textContent = '게임 설치';
       a.addEventListener('click', (e) => { e.preventDefault(); location.href = to; });
     }
     // 쓰는 기기의 방법만 펼쳐 둠
     const on = ios ? 'ios' : /SamsungBrowser/.test(ua) ? 'samsung' : android ? 'android' : 'pc';
     const mine = document.querySelector('.how [data-on=' + on + ']'); mine.open = true; id('out').after(mine);
+    for (const d of document.querySelectorAll('.how details')) d.hidden = d !== mine;   // 다른 기기 설명은 헷갈려서 숨김
     // 휴대폰은 '홈 화면', 컴퓨터는 '바탕화면'
-    if (on === 'pc') for (const w of document.querySelectorAll('.where')) w.textContent = '바탕화면';
+    if (on === 'pc') { for (const w of document.querySelectorAll('.where')) w.textContent = '바탕화면'; id('keeptext').textContent = '바탕화면에 바로가기 만들기'; id('addtitle').textContent = '바로가기 만들기'; }
     // 이미 홈 화면에서 앱처럼 열었으면 안내 단추를 숨김
-    if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) id('keep').hidden = true;
+    if (app) id('keep').hidden = true;
+    // 통계: 추가 화면을 연 기기(view)와 추가를 마친 기기(done). 기기마다 한 번만 셈
+    const report = (k) => {
+      try {
+        const L = localStorage; if (location.protocol !== 'https:' || L.getItem('stats_off') || !L.getItem('stats_v')) return;
+        navigator.sendBeacon('https://goma-stats.kongniverse.workers.dev/inst', JSON.stringify({ vid: L.getItem('stats_v'), g: 'site', k, dev: ios ? 'ios' : 'android' }));
+      } catch {}
+    };
+    if ((ios || android) && !inapp && !app) {
+      const seen = () => { if (location.hash === '#shortcut') setTimeout(report, 1500, 'view'); };   // stats.js 가 기기 번호를 만든 뒤에
+      seen(); addEventListener('hashchange', seen);
+    }
+    // 안드로이드: 단추를 누르면 휴대폰의 설치 창을 띄움. 크롬이 준비될 때까지(처음 온 폰은 30초쯤)는 직접 하는 방법을 봄
+    if (android && !inapp && !app) {
+      let ask = null, done = false, late = false;
+      const say = (text, button = '', off = false) => { id('addtext').textContent = text; id('addgo').hidden = !button; id('addgo').textContent = button; id('addgo').disabled = off; };
+      const paint = () => {
+        if (done) return;
+        if (ask) say('누르면 홈 화면에 공니버스가 생겨요.', '홈 화면에 추가하기');
+        else if (!late) say('처음이면 준비에 30초쯤 걸려요. 기다리는 동안 화면을 한 번 톡 눌러 주세요.', '준비 중…', true);
+        else say('이미 추가했다면 홈 화면이나 앱 목록에서 열어 주세요. 없으면 아래 순서대로 하면 돼요.');
+      };
+      const add = async () => {
+        const e = ask; ask = null;
+        try {
+          await e.prompt();
+          if ((await e.userChoice).outcome === 'accepted') { if (!done) say('추가하고 있어요. 홈 화면이나 앱 목록을 확인해 주세요. 안 생기면 아래 순서대로 하면 돼요.'); done = true; } else late = true;
+        } catch { late = true; }
+        paint();
+      };
+      id('add').hidden = false; id('add').after(mine); paint();
+      addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; paint(); });
+      addEventListener('appinstalled', () => { done = true; report('done'); say('추가했어요. 홈 화면이나 앱 목록에서 열어 주세요.'); });
+      id('addgo').addEventListener('click', () => { if (ask) add(); });
+      id('keep').addEventListener('click', () => { if (ask) add(); });   // 첫 화면 단추: 준비됐으면 바로 설치 창, 뒤에는 안내가 열림
+      setTimeout(() => { late = true; paint(); }, 45000);
+    }
     // 인스타·카톡 안의 창에서는 바로가기를 만들 수 없어서 바깥 브라우저로 보냄 (카톡은 기본 브라우저, 그 밖의 안드로이드 앱은 크롬)
     if (inapp && (ios || android)) {
       id('out').hidden = false;
-      id('outtext').textContent = kakao ? '지금은 카톡 안에서 열린 창이라 만들 수 없어요. 먼저 카톡 밖에서 열어 주세요.'
-        : android ? '지금은 다른 앱 안에서 열린 창이라 만들 수 없어요. 먼저 크롬으로 열어 주세요.'
-        : '지금 이 창에서는 만들 수 없어요. 화면 위쪽 ··· 에서 ‘외부 브라우저에서 열기’를 누르거나, 링크를 복사해 사파리에 붙여 넣어 주세요.';
-      id('outgo').textContent = kakao ? '카톡 밖에서 열기' : android ? '크롬으로 열기' : '링크 복사';
+      for (const d of document.querySelectorAll('.how details')) d.hidden = true;   // 밖으로 나가야 쓸 수 있는 설명이라 숨김
+      id('outtext').textContent = kakao ? '누르면 카톡 밖에서 열려요. 거기서 이어서 추가하면 돼요.' : android ? '누르면 크롬이 열려요. 거기서 이어서 추가하면 돼요.' : '누르면 사파리가 열려요. 거기서 이어서 추가하면 돼요.';
+      id('outgo').textContent = '홈 화면에 추가하기';
       const go = async () => {
-        const to = 'https://' + web + '#shortcut';
+        const to = 'https://' + web + '#shortcut', out = 'https://' + web + '?s=out';   // ?s=out 으로 열면 이 안내가 바로 나옴
         if (kakao) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(to); return; }
         if (android) { location.href = 'intent://' + web + '?s=out#Intent;scheme=https;package=com.android.chrome;end'; return; }
+        // 아이폰: 인스타 · 스레드는 자기 앱 전용 주소만 통함 (공식 문서에 없는 방법이라 막힐 수 있어 링크 복사를 함께 둠)
+        location.href = /Barcelona/i.test(ua) ? 'barcelona://extbrowser/?url=' + encodeURIComponent(out) : /Instagram/i.test(ua) ? 'instagram://extbrowser/?url=' + encodeURIComponent(out) : out.replace('https:', 'x-safari-https:');
+        setTimeout(() => { if (!document.hidden) id('outmsg').hidden = id('outcopy').hidden = false; }, 2500);   // 안 넘어갔을 때만 다른 방법을 보여 줌
+      };
+      const copy = async () => {
+        const to = 'https://' + web + '?s=out';
         try { await navigator.clipboard.writeText(to); id('outmsg').textContent = '복사했어요. 사파리 주소창에 붙여 넣어 주세요.'; }
         catch { id('outmsg').textContent = '아래 주소를 길게 눌러 복사해 주세요. ' + to; }
       };
       id('outgo').addEventListener('click', go);
+      if (ios && !kakao) {
+        id('outmsg').hidden = true; id('outcopy').addEventListener('click', copy);
+        id('outmsg').textContent = '사파리가 안 열렸다면 화면 위쪽 ··· 에서 ‘외부 브라우저에서 열기’를 누르거나, 링크를 복사해 사파리에 붙여 넣어 주세요.';
+        id('keep').addEventListener('click', (e) => { e.preventDefault(); location.hash = 'shortcut'; go(); });   // 안내를 먼저 열어 두고 바깥으로
+      }
       if (kakao || android) id('keep').addEventListener('click', go);   // 첫 화면 단추에서 바로 바깥으로 (안 열리면 안내가 남아 있음)
     }
     // 안내를 보는 동안 주소를 첫 화면 주소로 바꿔 둠: 이대로 바로가기를 만들어도 첫 화면이 열림 (?s=home 은 통계에서 바로가기로 온 사람 표시)
