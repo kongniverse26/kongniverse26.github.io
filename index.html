@@ -251,11 +251,11 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <li>아래로 내려 <b>홈 화면에 추가</b> 누르기</li>
 <li>오른쪽 위 <b>추가</b> 누르기</li></ol></details>
 <details data-on="samsung"><summary>갤럭시 (삼성 인터넷)</summary><ol>
-<li>아래쪽 메뉴 <b>☰</b> 누르기</li>
-<li><b>현재 페이지 추가</b> 누르기</li>
+<li>오른쪽 아래 <b>☰</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
+<li><b>현재 페이지 추가</b> 누르기<br>없으면 <b>도구</b> 안에 있어요. 폰이 쉬운 사용 모드면 안 보여요.</li>
 <li><b>홈 화면</b>을 고르고 <b>추가</b> 누르기</li></ol></details>
 <details data-on="android"><summary>안드로이드 (크롬)</summary><ol>
-<li>오른쪽 위 <b>⋮</b> 누르기</li>
+<li>오른쪽 위 <b>⋮</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
 <li><b>홈 화면에 추가</b> 누르기</li>
 <li><b>추가</b> 누르기<br><b>바로가기 만들기</b>가 나오면 그걸 고르세요.</li></ol></details>
 <details data-on="pc"><summary>컴퓨터</summary><ol>
@@ -325,13 +325,13 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     if (on === 'pc') for (const w of document.querySelectorAll('.where')) w.textContent = '바탕화면';
     // 이미 홈 화면에서 앱처럼 열었으면 안내 단추를 숨김
     if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) id('keep').hidden = true;
-    // 인스타·카톡 안의 창에서는 바로가기를 만들 수 없어서 바깥 인터넷 앱으로 보냄
+    // 인스타·카톡 안의 창에서는 바로가기를 만들 수 없어서 바깥 브라우저로 보냄 (카톡은 기본 브라우저, 그 밖의 안드로이드 앱은 크롬)
     if (inapp && (ios || android)) {
-      const direct = kakao || android;
       id('out').hidden = false;
-      id('outtext').textContent = direct ? '지금 이 창에서는 만들 수 없어요. 먼저 인터넷 앱으로 열어 주세요.'
+      id('outtext').textContent = kakao ? '지금은 카톡 안에서 열린 창이라 만들 수 없어요. 먼저 카톡 밖에서 열어 주세요.'
+        : android ? '지금은 다른 앱 안에서 열린 창이라 만들 수 없어요. 먼저 크롬으로 열어 주세요.'
         : '지금 이 창에서는 만들 수 없어요. 화면 위쪽 ··· 에서 ‘외부 브라우저에서 열기’를 누르거나, 링크를 복사해 사파리에 붙여 넣어 주세요.';
-      id('outgo').textContent = direct ? '인터넷 앱으로 열기' : '링크 복사';
+      id('outgo').textContent = kakao ? '카톡 밖에서 열기' : android ? '크롬으로 열기' : '링크 복사';
       id('outgo').addEventListener('click', async () => {
         const to = 'https://' + web + '#shortcut';
         if (kakao) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(to); return; }
@@ -347,7 +347,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     addEventListener('load', () => { ready = true; clean(); });
     addEventListener('hashchange', () => { if (ready) clean(); });
     addEventListener('popstate', () => { if (!location.hash) show(); });
-    // 안드로이드에서 '인터넷 앱으로 열기'로 넘어온 경우 (이 방식은 # 을 못 넘김)
+    // 안드로이드에서 '크롬으로 열기'로 넘어온 경우 (이 방식은 # 을 못 넘김)
     if (/[?&]s=out(&|$)/.test(location.search) && !location.hash) location.hash = 'shortcut';
   }
   // 휴대폰: 컴퓨터에서 열 링크 복사 (?s=pc 는 통계에서 이 링크로 온 사람을 따로 세는 표시)
