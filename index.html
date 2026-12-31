@@ -314,6 +314,12 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     const ua = navigator.userAgent, id = (x) => document.getElementById(x), web = 'kongniverse26.github.io/';
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
     const kakao = /KAKAOTALK/i.test(ua), inapp = kakao || /Instagram|FBAN|FBAV|everytime|NAVER\(|; wv\)/i.test(ua);
+    // 휴대폰에서는 「게임 실행」 대신 「게임 설치」: 게임마다 있는 설치 화면(install.html)을 엶. 컴퓨터는 그대로 바로 실행
+    if (ios || android) for (const a of document.querySelectorAll('.info a.play')) {
+      const to = a.href + 'install.html';
+      a.textContent = '게임 설치';
+      a.addEventListener('click', (e) => { e.preventDefault(); location.href = to; });
+    }
     // 쓰는 기기의 방법만 펼쳐 둠
     const on = ios ? 'ios' : /SamsungBrowser/.test(ua) ? 'samsung' : android ? 'android' : 'pc';
     const mine = document.querySelector('.how [data-on=' + on + ']'); mine.open = true; id('out').after(mine);
