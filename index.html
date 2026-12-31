@@ -244,20 +244,21 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <a class="back" href="#home">← 게임 목록</a>
 <h2>바로가기 만들기</h2>
 <p><span class="where">홈 화면</span>에 공니버스를 두면 인스타를 거치지 않고 바로 들어올 수 있어요.</p>
+<!-- 크롬이 허락했을 때만 보임: 누르면 바로 설치 창 -->
+<div class="out" id="quick" hidden><button type="button" class="play" id="quickgo" style="margin:0">바로 만들기</button></div>
+<p id="made" role="status" hidden>만들었어요. 홈 화면에서 공니버스를 찾아보세요. 안 보이면 앱 목록에 있어요.</p>
 <!-- 인스타·카톡 안에서 열었을 때만 보임 -->
 <div class="out" id="out" hidden><p id="outtext"></p><button type="button" class="play" id="outgo"></button><p id="outmsg" role="status"></p></div>
 <details data-on="ios"><summary>아이폰 (사파리)</summary><ol>
 <li><b>공유</b> 버튼 <svg viewBox="0 0 24 24" role="img" aria-label="위쪽 화살표가 있는 네모"><path d="M8 10H6v11h12V10h-2M12 15V3M8.500 6.500L12 3l3.500 3.500"/></svg> 누르기<br>안 보이면 <b>···</b> 안에 있어요.</li>
-<li>아래로 내려 <b>홈 화면에 추가</b> 누르기</li>
-<li>오른쪽 위 <b>추가</b> 누르기</li></ol></details>
+<li>아래로 내려 <b>홈 화면에 추가</b> → <b>추가</b></li></ol></details>
 <details data-on="samsung"><summary>갤럭시 (삼성 인터넷)</summary><ol>
 <li>오른쪽 아래 <b>☰</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
 <li><b>현재 페이지 추가</b> 누르기<br>없으면 <b>도구</b> 안에 있어요. 폰이 쉬운 사용 모드면 안 보여요.</li>
 <li><b>홈 화면</b>을 고르고 <b>추가</b> 누르기</li></ol></details>
 <details data-on="android"><summary>안드로이드 (크롬)</summary><ol>
 <li>오른쪽 위 <b>⋮</b> 누르기<br>안 보이면 화면을 아래로 살짝 쓸어내리세요.</li>
-<li><b>홈 화면에 추가</b> 누르기</li>
-<li><b>추가</b> 누르기<br><b>바로가기 만들기</b>가 나오면 그걸 고르세요.</li></ol></details>
+<li><b>홈 화면에 추가</b> → <b>추가</b>나 <b>설치</b></li></ol></details>
 <details data-on="pc"><summary>컴퓨터</summary><ol>
 <li>인터넷 창을 조금 줄여 바탕화면이 보이게 하기</li>
 <li>주소 <b>왼쪽의 작은 아이콘</b>을 바탕화면으로 끌어다 놓기</li></ol></details>
@@ -324,7 +325,16 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     // 휴대폰은 '홈 화면', 컴퓨터는 '바탕화면'
     if (on === 'pc') for (const w of document.querySelectorAll('.where')) w.textContent = '바탕화면';
     // 이미 홈 화면에서 앱처럼 열었으면 안내 단추를 숨김
-    if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) id('keep').hidden = true;
+    if (navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches) id('keep').hidden = true;
+    // 안드로이드 크롬: 조건(한 번 누름 + 30초 보기)이 되면 브라우저가 이 신호를 줌 → 단추 한 번으로 설치 창을 띄움. 신호가 없으면 아래 안내를 그대로 씀
+    let ask = null;
+    const quick = async () => { const e = ask; ask = null; id('quick').hidden = true; e.prompt(); await e.userChoice; };
+    if (android) {
+      addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; id('quick').hidden = false; });
+      addEventListener('appinstalled', () => { ask = null; id('quick').hidden = true; id('keep').hidden = true; id('made').hidden = false; });
+      id('keep').addEventListener('click', (e) => { if (ask) { e.preventDefault(); quick(); } });
+      id('quickgo').addEventListener('click', () => { if (ask) quick(); });
+    }
     // 인스타·카톡 안의 창에서는 바로가기를 만들 수 없어서 바깥 브라우저로 보냄 (카톡은 기본 브라우저, 그 밖의 안드로이드 앱은 크롬)
     if (inapp && (ios || android)) {
       id('out').hidden = false;
@@ -332,13 +342,15 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
         : android ? '지금은 다른 앱 안에서 열린 창이라 만들 수 없어요. 먼저 크롬으로 열어 주세요.'
         : '지금 이 창에서는 만들 수 없어요. 화면 위쪽 ··· 에서 ‘외부 브라우저에서 열기’를 누르거나, 링크를 복사해 사파리에 붙여 넣어 주세요.';
       id('outgo').textContent = kakao ? '카톡 밖에서 열기' : android ? '크롬으로 열기' : '링크 복사';
-      id('outgo').addEventListener('click', async () => {
+      const go = async () => {
         const to = 'https://' + web + '#shortcut';
         if (kakao) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(to); return; }
         if (android) { location.href = 'intent://' + web + '?s=out#Intent;scheme=https;package=com.android.chrome;end'; return; }
         try { await navigator.clipboard.writeText(to); id('outmsg').textContent = '복사했어요. 사파리 주소창에 붙여 넣어 주세요.'; }
         catch { id('outmsg').textContent = '아래 주소를 길게 눌러 복사해 주세요. ' + to; }
-      });
+      };
+      id('outgo').addEventListener('click', go);
+      if (kakao || android) id('keep').addEventListener('click', go);   // 첫 화면 단추에서 바로 바깥으로 (안 열리면 안내가 남아 있음)
     }
     // 안내를 보는 동안 주소를 첫 화면 주소로 바꿔 둠: 이대로 바로가기를 만들어도 첫 화면이 열림 (?s=home 은 통계에서 바로가기로 온 사람 표시)
     // 통계(stats.js)가 원래 주소를 읽은 뒤에 바꾸도록 load 를 기다림

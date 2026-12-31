@@ -4,7 +4,7 @@
   "id": "/",
   "start_url": "/?s=home",
   "scope": "/",
-  "display": "browser",
+  "display": "minimal-ui",
   "background_color": "#0b1130",
   "theme_color": "#1a2150",
   "icons": [
