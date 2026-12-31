@@ -128,8 +128,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 span.play{background:#26336a;color:var(--soft);font-weight:400}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px}dt{color:var(--soft)}dd{margin:0}
 .pc{display:none;margin-top:18px;padding:16px 18px;border-radius:6px;background:#1b2552}
-.pc button{width:100%;min-height:50px;margin-top:12px;border:1px solid var(--lamp);border-radius:4px;background:none;color:var(--lamp);font:700 17px "Gowun Batang",serif;cursor:pointer}
-#copied{color:var(--soft);font-size:15px;line-height:1.5;overflow-wrap:anywhere;user-select:text}#copied:not(:empty){margin-top:10px}
 @media(hover:none) and (pointer:coarse){.pc{display:block}}
 @media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}.info,.shots{grid-column:1;grid-row:auto}.info h2{font-size:32px}.shots{order:2}.play{margin:16px 0}}
 </style>
@@ -139,8 +137,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <div class="view" id="view"><video class="clip" src="images/goma/play-sound.mp4" poster="images/goma/play.jpg" loop playsinline controls preload="none" aria-label="고마 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
 <div class="info"><h2>고마</h2><p>어젯밤, 금강에서 무언가 깨어났습니다. 크눙이가 되어 학우들과 진지를 세우고 대학본부를 지켜 주세요.</p>
 <!-- 휴대폰에서만 보임 -->
-<div class="pc"><p>이 이야기는 큰 화면에서 더 선명해집니다.<br>오늘 밤, 노트북을 켜고 다시 만나요.</p>
-<button type="button" id="copy">컴퓨터에서 열 링크 복사</button><p id="copied" role="status"></p></div>
+<div class="pc"><p>이 이야기는 큰 화면에서 더 선명해집니다.<br>오늘 밤, 노트북을 켜고 다시 만나요.</p></div>
 <a class="play" href="https://goma.kongniverse.workers.dev/">게임 실행</a>
 <dl><dt>장르</dt><dd>3D 디펜스</dd><dt>기기</dt><dd>컴퓨터, 휴대폰</dd><dt>이동·공격</dt><dd>오른쪽 클릭 (휴대폰은 조이스틱)</dd><dt>스킬</dt><dd>Q, W</dd><dt>진지</dt><dd>빈 자리를 눌러 세우기</dd></dl></div>
 <div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/goma/play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
@@ -351,12 +348,6 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     // 안드로이드에서 '크롬으로 열기'로 넘어온 경우 (이 방식은 # 을 못 넘김)
     if (/[?&]s=out(&|$)/.test(location.search) && !location.hash) location.hash = 'shortcut';
   }
-  // 휴대폰: 컴퓨터에서 열 링크 복사 (?s=pc 는 통계에서 이 링크로 온 사람을 따로 세는 표시)
-  const link = 'https://kongniverse26.github.io/?s=pc#goma', copied = document.getElementById('copied');
-  document.getElementById('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(link); copied.textContent = "복사했어요. 카톡 '나에게 보내기'에 붙여 두세요."; }
-    catch { copied.textContent = '아래 주소를 길게 눌러 복사해 주세요. ' + link; }
-  });
   // 별: 처음에 뿌려 두고, 하늘을 누르면 하나씩 더
   const sky = document.getElementById('sky'), stars = document.getElementById('stars');
   const star = (x, y, r, o) => {
