@@ -337,9 +337,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
     // 휴대폰에서는 「게임 실행」 대신 「게임 설치」: 게임마다 있는 설치 화면(install.html)을 엶. 컴퓨터는 그대로 바로 실행
     if (ios || android) for (const a of document.querySelectorAll('.info a.play')) {
       // 설치한 공니버스 안에서는 게임을 설치할 수 없어서, 안드로이드는 크롬으로 내보내고 아이폰은 나가는 법을 보여 줌(app=1)
-      const page = a.href + 'install.html', to = !app ? page : ios ? page + '?app=1' : 'intent://' + page.slice(8) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(page + '?app=1') + ';end';
+      // 통계: stats.js 가 누르는 순간 주소 뒤에 붙인 사람 번호(?k=...)를 설치 화면에도 넘겨서, 사이트와 게임에 온 사람을 한 사람으로 셈
+      const page = a.href + 'install.html', to = (q) => { const inApp = page + '?app=1' + q.replace('?', '&'); return !app ? page + q : ios ? inApp : 'intent://' + page.slice(8) + q + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(inApp) + ';end'; };
       a.textContent = '게임 설치';
-      a.addEventListener('click', (e) => { e.preventDefault(); location.href = to; });
+      a.addEventListener('click', (e) => { e.preventDefault(); location.href = to(new URL(a.href).search); });
     }
     // 쓰는 기기의 방법만 펼쳐 둠
     const on = ios ? 'ios' : /SamsungBrowser/.test(ua) ? 'samsung' : android ? 'android' : 'pc';
