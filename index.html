@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kongniverse</title>
-<meta name="claude:search" content="Home page of kongniverse (공니버스), browser games set on a Kongju campus. A dusk hill scene with a student and a small bear sits above two groups of picture cards, the phone mini-games first and the computer-recommended games below. The computer-recommended group has three released games, 고마 (tower defense), 식기 전에 (campus delivery) and 사이렌 (campus horror); the phone mini-game group (휴대폰 미니게임) shows this week's top three players on three released ones, 공주대 합치기 (building merge puzzle with personal and department rankings), 공주대 쌓기 (building stacking with personal and department rankings) and 공주 알밤 지키기 (two-player chestnut balancing on one phone or two, with a team ranking). Each card opens a detail view with a gameplay clip, screenshots, controls and a play button; the mini-games also list weekly and all-time rankings.">
 <meta name="description" content="공주대를 배경으로 만드는 작은 게임들, 공니버스.">
-<meta name="theme-color" content="#1a2150">
+<meta name="theme-color" content="#12142a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="kongniverse">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="kongniverse">
 <meta property="og:description" content="KNU Story, by H.">
 <meta property="og:url" content="https://kongniverse26.github.io/">
-<meta property="og:image" content="https://kongniverse26.github.io/images/og-home.png">
+<meta property="og:image" content="https://kongniverse26.github.io/images/3d/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,127 +21,123 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="공니버스">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--night:#111a3e;--deep:#0b1130;--moon:#eef1f8;--soft:#b4bfdd;--lamp:#ffd479}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--deep);color:var(--moon);font:17px/1.75 "Gowun Batang",serif;word-break:keep-all;overflow-x:clip}
-h1,h2,p{margin:0}p{text-wrap:balance}
-h1,.en{font-family:"IM Fell DW Pica",Georgia,serif;font-weight:400;line-height:1.05}
-a:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#0c0e1c;--up:#171a2e;--text:#f6f1ea;--soft:#aeb0c6;--line:#ffffff1f;--warm:#ffb27a;--big:"Black Han Sans","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p{margin:0;font-weight:400}p{text-wrap:pretty}img,video{display:block;width:100%}
+h1,.info h2,.how h2,.card h3,.ranks h3,.kind{font-family:var(--big)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* ---------- 첫 화면 ---------- */
+.top{position:relative;height:min(88svh,46vw + 120px);min-height:540px;max-height:900px;overflow:hidden}
+.top picture,.top img{position:absolute;inset:0;height:calc(100% - 2px)}.top img{object-fit:cover;object-position:78% 100%}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0c0e1c99,#0c0e1c00 46%),linear-gradient(#0c0e1c00 80%,var(--bg) 98%)}
+.say1{position:absolute;z-index:1;left:max(4vw,(100% - 1240px)/2);top:clamp(40px,8.5svh,84px);max-width:none;text-shadow:0 2px 24px #0c0e1c99}
+h1{width:clamp(340px,57vw - 84px,790px);margin:-14px 0 0 -6px}.say1 h1 img{position:static;height:auto;object-fit:contain;filter:drop-shadow(0 10px 18px #05071480)}
+.knu{margin:0 0 12px 4px;font-weight:700;font-size:17px;color:var(--warm)}
+.about{margin:20px 0 0 3px;font:400 clamp(25px,2.5vw,35px)/1.32 "Jua",var(--big);letter-spacing:.005em;color:#fff4e2;text-shadow:1px 1px #ef6a3c,1.5px 2px #e4572e,2px 3px #c94624,2.5px 4px #a8381c,4px 9px 16px #050714b3}
+.about b{font-weight:400;color:#ffc06a}@media(min-width:1180px){.about br{display:none}}
+.keep{margin:22px 0 0 4px}.keep a{display:inline-flex;align-items:center;gap:9px;min-height:46px;color:var(--text);font-weight:700;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:7px;text-decoration-thickness:1.5px}.keep a:hover{text-decoration-color:#fff}
+.keep svg{width:23px;height:23px;stroke-width:1.9}
+/* ---------- 게임 목록 ---------- */
+.shelf{display:grid;gap:92px;max-width:1288px;margin:0 auto;padding:26px 24px 84px}
+.kind{display:flex;align-items:center;gap:14px;margin:0 0 24px;font-size:54px;line-height:1.1;color:var(--warm)}
+.kind svg{flex:none;width:.92em;height:.92em;translate:0 -.07em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kind .ph{width:.54em}
+.kind small{margin-left:auto;align-self:flex-end;font:500 17px "Noto Sans KR",sans-serif;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+/* 휴대폰 게임 다섯 개: 위에 셋, 아래에 넓게 둘 */
+.phones .cards{grid-template-columns:repeat(6,minmax(0,1fr))}.phones .card{grid-column:span 2}.phones .card:nth-child(n+4){grid-column:span 3}.phones .card:nth-child(n+4) .art{aspect-ratio:16/8}
+.card{display:block;color:inherit;text-decoration:none}
+.art{position:relative;display:block;aspect-ratio:16/10.5;overflow:hidden;background:#000}
+.art img{height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(#05060f00 48%,#05060fd9)}
+.card:hover .art img{scale:1.045}
+.card h3{position:absolute;z-index:1;left:18px;right:14px;bottom:13px;font-size:clamp(27px,2.75vw,38px);line-height:1.1;text-shadow:0 2px 14px #000a}
+.new{position:absolute;z-index:1;left:0;top:0;padding:3px 11px 4px;background:#e8402f;color:#fff;font-size:14px;font-weight:700;line-height:1.45}
+.top3{list-style:none;margin:0;padding:4px 0 0;min-height:130px;font-size:16px}
+.top3 li{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 4px}.top3 li+li{border-top:1px solid var(--line)}
+.top3 i{flex:none;width:30px;font-style:normal;font-weight:700;color:var(--soft)}.top3 li:first-child i,.top3 li:first-child span{color:var(--warm)}
+.top3 b{flex:1;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.top3 span{flex:none;font-weight:700;font-variant-numeric:tabular-nums}.top3 .say{color:var(--soft)}
+.pcs .art{aspect-ratio:16/11.5}.line{padding:11px 4px 0;color:#d6d5e2;line-height:1.5}
+@media(max-width:760px){
+.top{height:min(86svh,690px);min-height:520px}.top img{object-position:50% 100%}
+.top::after{background:linear-gradient(#0c0e1c66,#0c0e1c00 46%),linear-gradient(#0c0e1c00 76%,var(--bg) 98%)}
+.say1{left:20px;right:20px;top:clamp(28px,5svh,48px)}h1{width:min(100%,520px);margin:0 0 0 -3px}.knu{margin:0 0 8px 2px}.about{margin:12px 0 0 2px;font-size:clamp(22px,6.5vw,30px);text-shadow:1px 1px #ef6a3c,1.25px 2px #d94f2a,1.5px 3px #b03d1f,3px 7px 14px #050714b3}.keep{margin:6px 0 0 2px}
+.shelf{gap:76px;padding:14px 0 64px}.kind{flex-wrap:wrap;gap:2px 9px;padding:0 20px;font-size:min(11.6vw,54px);margin-bottom:18px}.kind small{flex-basis:100%;margin:0;font-size:16px}.cards,.phones .cards{grid-template-columns:minmax(0,1fr);gap:30px}.phones .card:nth-child(n){grid-column:auto}.phones .card:nth-child(n+4) .art{aspect-ratio:16/10}
+.art,.pcs .art{aspect-ratio:16/10}.card h3{left:20px;font-size:39px;bottom:14px}.new{font-size:15px;padding:4px 13px 5px}.top3{padding:4px 16px 0;min-height:0}.pcs .cards{gap:26px}.line{padding:10px 20px 0}}
+/* ---------- 게임 자세히 ---------- */
+.game{position:relative;max-width:1288px;margin:0 auto;padding:16px 24px 84px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px;color:var(--text);font-weight:500;text-decoration:none}.back:hover{text-decoration:underline;text-underline-offset:5px}
+.game>*{position:relative}.scene{position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:620px;translate:-50% 0;background-size:cover;background-position:50% 40%;opacity:.5;mask-image:linear-gradient(#000 20%,#0000);-webkit-mask-image:linear-gradient(#000 20%,#0000)}
+body{position:relative;z-index:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:14px 40px;align-items:start}
+.view{position:relative;aspect-ratio:16/9;overflow:hidden;background:#05060f}.view>video,.view>img{height:100%;object-fit:contain}
+.sound{position:absolute;right:12px;top:12px;min-height:44px;padding:4px 16px;border:0;background:var(--text);color:#12142a;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.shots{grid-column:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.shots button{position:relative;padding:0;border:0;background:none;cursor:pointer;opacity:.62}.shots button:hover,.shots button[aria-pressed=true]{opacity:1}.shots button[aria-pressed=true]{box-shadow:0 4px 0 var(--text)}
+.shots img{height:auto;aspect-ratio:16/9;object-fit:cover}.shots svg{position:absolute;inset:0;margin:auto;width:30px;height:30px}
+.info{grid-column:2;grid-row:1/span 2}.info h2{font-size:58px;line-height:1.04;margin:-4px 0 14px;text-shadow:0 2px 20px #0c0e1c}
+.play{display:flex;align-items:center;justify-content:center;min-height:64px;margin:24px 0 28px;background:var(--text);color:#12142a;font-size:21px;font-weight:700;text-decoration:none;cursor:pointer}a.play:hover{background:#fff}.play.soon{background:none;color:var(--text);box-shadow:inset 0 0 0 2px #ffffff59;cursor:default}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0;font-size:16px;line-height:1.55}dt{color:var(--soft)}dd{margin:0}
+.pc{display:none;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:#d6d5e2}@media(hover:none) and (pointer:coarse){.pc{display:block}}
+.ranks{margin-top:60px}.ranks header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-bottom:22px}.ranks h3{font-size:38px;line-height:1.1}
+.pick{display:flex;gap:20px}.pick button{min-height:46px;padding:0 2px;border:0;border-bottom:3px solid #0000;background:none;color:var(--soft);font:700 18px "Noto Sans KR",sans-serif;cursor:pointer}.pick button:hover{color:#fff}.pick button[aria-pressed=true]{color:var(--text);border-color:var(--text)}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;align-items:start}
+.boards h4{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:21px;font-weight:700;line-height:1.4}.boards h4 span{color:var(--soft);font-size:15px;font-weight:400}.boards p{color:var(--soft);font-size:15px}
+.boards ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #ffffff4d}.boards li{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.boards li>i{flex:none;width:32px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft)}.boards li:first-child>i,.boards li:first-child>span{color:var(--warm)}
+.boards li>div{flex:1;line-height:1.4}.boards li b,.boards li small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.boards li b{font-weight:500}.boards li small{color:var(--soft);font-size:14px}.boards li>span{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.game{padding:10px 20px 64px}.cols{grid-template-columns:minmax(0,1fr);gap:16px}.view{margin:0 -20px}.info,.shots{grid-column:1;grid-row:auto}.info h2{font-size:50px;margin-top:4px}.shots{order:2;gap:6px}.boards{grid-template-columns:minmax(0,1fr)}.scene{height:420px}}
+/* ---------- 바로가기 만드는 법 ---------- */
+.how{max-width:720px}.how h2{font-size:38px;line-height:1.2;margin:6px 0 10px}
+.how details{margin-top:20px;border-top:1px solid #ffffff4d;border-bottom:1px solid var(--line)}
+.how summary{display:flex;align-items:center;min-height:60px;font-size:20px;font-weight:700;cursor:pointer;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400}.how details[open] summary::after{content:"\2212"}
+.how ol{margin:0;padding:0 0 20px 24px}.how li{padding:5px 0}.how li svg{width:21px;height:21px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pic{display:flex;align-items:center;gap:8px;margin:8px 0}.pic i{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px;border-radius:10px;background:#eef0f6;color:#12142a;font-style:normal;font-weight:700;line-height:1.2}.pic em{font-style:normal}.pic .wide{flex:1;justify-content:space-between}.pic .blue{background:#0a6cff;color:#fff}
+.out{margin-top:22px}.out .play{width:100%;margin:12px 0 0;border:0;font-family:inherit}.play:disabled{opacity:.5}
+#outcopy{width:100%;min-height:44px;border:0;background:none;color:var(--text);font:inherit;text-decoration:underline;cursor:pointer}#outmsg{color:var(--soft);font-size:15px;overflow-wrap:anywhere;user-select:text}
+.end{text-align:center;padding:0 20px 64px}.end a{display:inline-flex;align-items:center;gap:9px;min-height:46px;color:var(--text);font-weight:700;text-decoration:none}.end a:hover{text-decoration:underline;text-underline-offset:6px}.end svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#g-cannon .scene{opacity:.26}
 </style>
 </head>
 <body>
-<style>
-[hidden]{display:none!important}
-.top{position:relative;height:clamp(260px,44svh,470px);overflow:hidden;background:#1a2150;text-align:center}
-.top svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.top div{position:relative;padding:clamp(6px,1.4svh,26px) 12px 0;pointer-events:none}
-h1{font-size:clamp(56px,min(11vw,14svh),140px);line-height:1}
-.knu{color:var(--lamp);font-size:clamp(20px,2vw,26px);line-height:1.2;margin-top:1px}.knu i{color:var(--soft);margin-left:8px}
-.tw{animation:t 3.5s ease-in-out infinite alternate}@keyframes t{from{opacity:.45}to{opacity:1}}
-</style>
 <div id="home">
-<header class="top">
-<svg id="sky" viewBox="0 236 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2150"/><stop offset=".6" stop-color="#4a4583"/><stop offset="1" stop-color="#d98f83"/></linearGradient></defs>
-<rect width="1200" height="520" fill="url(#dusk)"/>
-<g id="stars" fill="#fff6df"></g>
-<g transform="translate(-500 34)"><path d="M612 338L648 330 676 342 704 352 714 384 758 382 764 346 704 352" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".45"/>
-<g class="tw" fill="#fff6df"><circle cx="612" cy="338" r="3.4"/><circle cx="648" cy="330" r="3"/><circle cx="676" cy="342" r="3.2"/><circle cx="704" cy="352" r="2.6"/><circle cx="714" cy="384" r="3.2"/><circle cx="758" cy="382" r="3.4"/><circle cx="764" cy="346" r="3.8"/></g></g>
-<path d="M0 455Q150 395 310 440T620 445 900 425 1200 445V560H0z" fill="#6a5590"/>
-<path d="M0 500Q200 465 420 490T830 488 1200 480V600H0z" fill="#453f78"/>
-<g fill="#2b2c60"><path d="M250 482h70v42h-70zM332 470h52v54h-52zM398 478h84v46h-84zM494 462h56v62h-56zM506 454h32v10h-32zM562 480h78v44h-78zM652 472h58v52h-58zM722 482h86v42h-86zM822 466h54v58h-54zM888 482h74v42h-74z"/></g>
-<g fill="#ffd479"><path d="M262 492h7v8h-7zM290 506h7v8h-7zM344 482h7v8h-7zM364 498h7v8h-7zM410 490h7v8h-7zM438 490h7v8h-7zM462 506h7v8h-7zM504 474h7v8h-7zM534 474h7v8h-7zM519 490h7v8h-7zM574 492h7v8h-7zM602 492h7v8h-7zM618 507h7v8h-7zM664 484h7v8h-7zM690 498h7v8h-7zM736 494h7v8h-7zM780 494h7v8h-7zM758 508h7v8h-7zM834 480h7v8h-7zM856 496h7v8h-7zM902 494h7v8h-7zM936 506h7v8h-7z"/></g>
-<path d="M0 545Q250 500 520 530T1200 515V640H0z" fill="#2a2d63"/>
-<path d="M0 640Q300 560 600 590T1200 610V700H0z" fill="#111a3e"/>
-<path d="M948 612q14-70-2-130h22q-8 66 12 130z" fill="#111a3e"/><path d="M956 350c40-14 76 10 78 44 34 14 34 66-6 74-14 34-62 36-78 14-34 14-72-10-64-46-26-26-6-66 24-62 6-14 24-24 46-24z" fill="#18214c"/>
-<g transform="translate(0 6)"><path d="M548 590c-4-32 2-48 20-50 18 2 25 18 22 50z" fill="#b5524f"/><path d="M582 545c7 10 9 26 7 45h-7c3-18 3-32 0-45z" fill="#e58a72"/><circle cx="568" cy="526" r="14" fill="#1c1b3c"/><path d="M556 538h24v7h-24z" fill="#ffd479"/>
-<g fill="#8a6148"><circle cx="609" cy="546" r="6"/><circle cx="629" cy="546" r="6"/><circle cx="619" cy="555" r="14"/><path d="M602 592c-3-20 4-28 17-28s20 8 17 28z"/></g><path d="M630 546c5 8 4 16 0 20 5 6 8 14 6 26h-6c1-16-1-22-5-27 5-6 6-11 5-19z" fill="#d99c6c"/></g>
-</svg>
-<div><h1>kongniverse</h1><p class="en knu">KNU Story <i>by H.</i></p></div>
-</header>
-
-<style>
-.about{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);padding:clamp(22px,3.6svh,38px) 16px clamp(18px,3svh,32px);text-align:center;font-size:clamp(23px,2.5vw,32px);font-weight:700;line-height:1.35}
-.about svg{flex:none;width:clamp(90px,14vw,190px);height:auto}br.m{display:none}@media(max-width:700px){br.m{display:inline}}.about svg:last-child{transform:scaleX(-1)}
-@media(min-width:701px) and (max-height:820px){.cards img{aspect-ratio:2/1!important}}
-.shelf{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1440px;margin:0 auto;padding:10px max(3vw,16px) 28px}
-.shelf section+section{border-top:1px solid #3a4680;padding-top:22px}
-.kind{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;line-height:1.3;color:var(--lamp)}.kind svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(min-width:1181px) and (max-height:820px){.top{height:clamp(240px,41svh,340px)}h1{font-size:12svh}.knu{font-size:21px}.about{padding-block:18px 14px}}
-.cards>*{display:flex;flex-direction:column;background:#1b2552;color:inherit;text-decoration:none;border-radius:6px;overflow:hidden}
-.cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}.cards a:hover img{transform:scale(1.04)}.cards a:hover{background:#26336a}
-.cards>*>div{position:relative;padding:12px 18px 16px;background:inherit}
-h3{margin:0;font-size:25px;line-height:1.3}.cards p{font-size:16px;line-height:1.55}
-.cards>*{position:relative}.new{position:absolute;left:10px;top:10px;z-index:1;padding:3px 10px;border-radius:4px;background:var(--lamp);color:#111a3e;font-size:15px;font-weight:700;line-height:1.4}@media(max-width:700px){.new{left:5px;top:5px;padding:1px 6px;border-radius:3px;font-size:12px}}
-.kind small{margin-left:auto;color:var(--soft);font-size:16px;font-weight:400}
-.top3{list-style:none;margin:8px 0 0;padding:0;min-height:102px;font-size:18px;line-height:34px}.top3 li{display:flex;gap:10px}.top3 li+li{border-top:1px solid #2c3870}.top3 li:first-child b,.top3 i{color:var(--lamp)}.top3 i{flex:none;font-style:normal;font-weight:700}.top3 b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.top3 li:not(:first-child) b{font-weight:400}.top3 span{flex:none;font-variant-numeric:tabular-nums}.top3 .say{color:var(--soft)}
-@media(max-width:700px){.cards.cards>.row{flex-direction:column}.cards.cards>.row img{width:100%;min-height:0;aspect-ratio:2/1}.cards.cards>.row>div{padding:12px 16px 14px;align-self:stretch}.row h3{font-size:24px}.fit .cards{gap:16px}.row .new{left:10px;top:10px;padding:3px 10px;border-radius:4px;font-size:15px}}
-@media(min-width:701px) and (max-width:1000px){.fit .cards{gap:12px}.cards.cards>.row>div{padding:12px 12px 14px}.top3{font-size:15px;letter-spacing:-.03em}.top3 li{gap:6px}.top3 span{font-size:14px}}
-.st{color:var(--soft)}.st.on{color:var(--lamp)}
-@media(max-width:700px){h1{font-size:min(16.5vw,96px)}.top{height:clamp(200px,32svh,320px)}.about{padding:16px 16px 12px;font-size:18px;line-height:1.5}.about svg{display:none}.cards{grid-template-columns:1fr;gap:10px}.cards>*{flex-direction:row;align-items:stretch}.kind{font-size:19px;margin-bottom:8px}.cards img{width:42%;aspect-ratio:auto;height:auto;min-height:124px}.cards>*>div{flex:1;padding:10px 14px;align-self:center}h3{font-size:21px}.cards p{font-size:15px;line-height:1.45}}
-@media(min-width:1181px) and (max-width:1400px){.cards{gap:16px}.cards>*>div{padding:12px 13px 14px}.cards p{font-size:14.5px}}
-</style>
-<div class="about"><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg><p>우리 학교, 공주대학교를<br class="m"> 배경으로 한 게임들이에요.</p><svg viewBox="0 0 190 34" aria-hidden="true"><path d="M4 22L52 9 98 25 146 12 184 19" fill="none" stroke="#fff6df" stroke-width="1.2" opacity=".4"/><g class="tw" fill="#fff6df"><circle cx="4" cy="22" r="2"/><circle cx="52" cy="9" r="3"/><circle cx="98" cy="25" r="2.2"/><circle cx="146" cy="12" r="2.8"/></g><path d="M184 9q1.500 8.500 6 10-4.500 1.500-6 10-1.500-8.500-6-10 4.500-1.500 6-10z" fill="#ffd479"/></svg></div>
-<style>
-.keep{padding:0 16px 20px;text-align:center}
-.keep a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:4px 20px;border:1px solid var(--lamp);border-radius:4px;color:var(--lamp);font-weight:700;line-height:1.35;text-decoration:none}.keep a:hover{background:#26336a}
-.keep svg{flex:none;width:22px;height:22px}
-</style>
-<p class="keep" id="keep"><a href="#shortcut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span id="keeptext">공니버스 홈 화면에 추가</span></a></p>
+<header class="top"><picture><source media="(max-width:760px)" srcset="images/3d/hero-m.jpg"><img src="images/3d/hero.jpg" alt="해 진 뒤 옥상에 나란히 앉아 불 켜진 대학본부를 바라보는 학생과 크눙이"></picture>
+<div class="say1"><p class="knu">KNU Story by H.</p><h1><img src="images/3d/title.webp" width="2000" height="465" alt="kongniverse"></h1><p class="about">우리 학교, <b>공주대학교</b>를 <br>배경으로 한 게임들이에요.</p>
+<p class="keep" id="keep"><a href="#shortcut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span id="keeptext">공니버스 홈 화면에 추가</span></a></p></div></header>
 <main class="shelf">
-<section class="fit"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2" width="11" height="20" rx="2.200"/><path d="M11 18.700h2"/></svg>휴대폰 미니게임<small>이번 주 순위</small></h2>
-<div class="cards">
-<a class="row" href="#merge"><img src="images/merge.jpg" alt="공주대 건물들이 통 안에 차곡차곡 쌓인 모습" width="1280" height="720"><span class="new">신작</span><div><h3>공주대 합치기</h3><ol class="top3" data-top="merge" aria-label="이번 주 1등부터 3등"></ol></div></a>
-<a class="row" href="#stack"><img src="images/stack.svg" alt="밤하늘 아래 기우뚱하게 쌓인 학교 건물들" width="1280" height="720"><span class="new">신작</span><div><h3>공주대 쌓기</h3><ol class="top3" data-top="stack" aria-label="이번 주 1등부터 3등"></ol></div></a>
-<a class="row" href="#bam"><img src="images/bam.svg" alt="밤하늘 아래 기울어진 쟁반 위에서 졸고 있는 알밤" width="1280" height="720"><span class="new">신작</span><div><h3>공주 알밤 지키기</h3><ol class="top3" data-top="bam" aria-label="이번 주 1등부터 3등"></ol></div></a>
-</div></section>
-<section><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="1.500"/><path d="M8.500 20.500h7M12 16.500v4"/></svg>컴퓨터 권장</h2>
-<div class="cards">
-<a href="#goma"><img src="images/goma.jpg" alt="달밤의 강가에서 등불을 든 곰과 물 위로 떠오른 검은 그림자" width="1280" height="720"><span class="new">신작</span><div><h3>고마</h3><p>크눙이와 대학본부를 지키는 디펜스</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a href="#delivery"><img src="images/delivery.jpg" alt="노을 진 거리에서 스쿠터로 배달하는 곰" width="1280" height="720"><span class="new">신작</span><div><h3>식기 전에</h3><p>오토바이로 캠퍼스를 달리는 배달 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-<a href="#ghost"><img src="images/ghost.jpg" alt="불 하나만 켜진 밤의 건물, 창가에 서 있는 사람" width="1280" height="720"><span class="new">신작</span><div><h3>사이렌</h3><p>인사대 괴담으로 만든 공포 게임</p><p class="st on">지금 플레이할 수 있어요</p></div></a>
-</div></section>
+<section class="phones"><h2 class="kind"><svg class="ph" viewBox="5 0 14 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.4"/><path d="M11 18.500h2"/></svg>휴대폰 미니게임<small>이번 주 순위</small></h2><div class="cards"><a class="card" href="#merge"><span class="art"><img src="images/3d/merge.jpg" alt="투명한 통 안에 쌓인 공주대 건물 모형들" width="1280" height="720"><span class="new">신작</span><h3>증축 공사</h3></span><ol class="top3" data-top="merge" aria-label="이번 주 1등부터 3등"></ol></a><a class="card" href="#stack"><span class="art"><img src="images/3d/stack.jpg" alt="노을 진 하늘로 높이 쌓인 학교 건물들" width="1280" height="720"><span class="new">신작</span><h3>옥상 위 옥상</h3></span><ol class="top3" data-top="stack" aria-label="이번 주 1등부터 3등"></ol></a><a class="card" href="#bam"><span class="art"><img src="images/3d/bam.jpg" alt="두 학생이 기울어진 쟁반에 졸고 있는 큰 알밤을 나르는 모습" width="1280" height="720"><span class="new">신작</span><h3>밤새는 밤</h3></span><ol class="top3" data-top="bam" aria-label="이번 주 1등부터 3등"></ol></a><a class="card" href="#cannon"><span class="art"><img src="images/3d/cannon.jpg" alt="침대에서 자는 채로 대학본부 위를 날아가는 크눙이" width="1280" height="720"><span class="new">신작</span><h3>지각 대포</h3></span><p class="line">침대째 날아서 등교하는 게임, 공개 준비 중</p></a><a class="card" href="#sky"><span class="art"><img src="images/3d/sky.jpg" alt="종이봉투를 들고 밤 캠퍼스 위에 떠 있는 물건들을 밟으며 뛰어오르는 배달 기사" width="1280" height="720"><span class="new">신작</span><h3>다 와 가요</h3></span><p class="line">하늘 1000m까지 뛰어 올라가는 배달 게임, 공개 준비 중</p></a></div></section>
+<section class="pcs"><h2 class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="3.500" width="19" height="13" rx="2"/><path d="M12 16.500v4M7.500 20.500h9"/></svg>컴퓨터 권장</h2><div class="cards"><a class="card" href="#goma"><span class="art"><img src="images/3d/goma.jpg" alt="밤 캠퍼스에서 손을 흔드는 크눙이와 옆에 나타난 큰물이" width="1280" height="720"><span class="new">신작</span><h3>고마</h3></span><p class="line">크눙이와 대학본부를 지키는 디펜스</p></a><a class="card" href="#delivery"><span class="art"><img src="images/3d/delivery.jpg" alt="노을 진 캠퍼스 길을 달리는 빨간 배달 오토바이" width="1280" height="720"><span class="new">신작</span><h3>식기 전에</h3></span><p class="line">오토바이로 캠퍼스를 달리는 배달 게임</p></a><a class="card" href="#ghost"><span class="art"><img src="images/3d/ghost.jpg" alt="어두운 인사대 복도에 서 있는 사람" width="1280" height="720"><span class="new">신작</span><h3>사이렌</h3></span><p class="line">인사대 괴담으로 만든 공포 게임</p></a></div></section>
 </main>
 </div>
 
-<style>
-.game{max-width:1240px;margin:0 auto;padding:10px max(3vw,16px) 56px}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}.back:hover{color:#fff}
-.cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:16px 32px;align-items:start}
-.view{background:#080d26;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
-.view{position:relative}.view>video,.view>img{display:block;width:100%;height:100%;object-fit:contain}
-.sound{position:absolute;right:12px;top:12px;min-height:44px;padding:4px 18px;border:0;border-radius:4px;background:var(--lamp);color:#111a3e;font:700 16px "Gowun Batang",serif;cursor:pointer}
-.shots{grid-column:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.shots button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;background:none;cursor:pointer;opacity:.8}.shots button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--lamp)}.shots button:hover{opacity:1}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.shots svg{position:absolute;inset:0;margin:auto;width:30px;height:30px}
-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.info{grid-column:2;grid-row:1/span 2}
-.info>p{font-size:19px}.info h2{font-size:40px;line-height:1.15;margin-bottom:8px}
-.play{display:flex;align-items:center;justify-content:center;min-height:58px;margin:20px 0;border-radius:4px;background:var(--lamp);color:#111a3e;font-size:20px;font-weight:700;text-decoration:none}a.play:hover{background:#fff}
-span.play{background:#26336a;color:var(--soft);font-weight:400}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px}dt{color:var(--soft)}dd{margin:0}
-.pc{display:none;margin-top:18px;padding:16px 18px;border-radius:6px;background:#1b2552}
-@media(hover:none) and (pointer:coarse){.pc{display:block}}
-@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}.info,.shots{grid-column:1;grid-row:auto}.info h2{font-size:32px}.shots{order:2}.play{margin:16px 0}}
-.ranks{margin-top:36px;padding-top:24px;border-top:1px solid #3a4680}
-.ranks header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:16px}.ranks h3{font-size:30px}
-.pick{display:flex;gap:4px;padding:4px;border-radius:6px;background:#1b2552}.pick button{min-height:44px;min-width:84px;padding:0 18px;border:0;border-radius:4px;background:none;color:var(--soft);font:700 17px "Gowun Batang",serif;cursor:pointer}.pick button:hover{color:#fff}.pick button[aria-pressed=true]{background:var(--lamp);color:#111a3e}
-.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
-.boards h4{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-size:22px;line-height:1.4;color:var(--lamp)}.boards h4 span{color:var(--soft);font-size:16px;font-weight:400}
-.boards p{color:var(--soft);font-size:15px}
-.boards ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #3a4680}
-.boards li{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 8px;border-bottom:1px solid #26336a}
-.boards li>i{flex:none;width:34px;font-style:normal;font-size:18px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.boards .t{background:#1b2552}.boards .t>i,.boards .t>span{color:var(--lamp)}
-.boards li>div{flex:1;line-height:1.35}.boards li b,.boards li small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.boards li small{color:var(--soft);font-size:14px}
-.boards li>span{flex:none;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-@media(max-width:800px){.ranks{margin-top:26px;padding-top:20px}.ranks h3{font-size:25px}.boards{grid-template-columns:minmax(0,1fr);gap:30px}.boards li{gap:10px;padding:6px 4px}.boards li>i{width:28px}.boards li>span{font-size:16px;letter-spacing:-.02em}}
-</style>
-<article class="game" id="g-goma" hidden>
+<article class="game" id="g-cannon" hidden><div class="scene" style="background-image:url(images/3d/cannon.jpg)"></div>
+<a class="back" href="#home">← 게임 목록</a>
+<div class="cols">
+<div class="view"><img class="big" src="images/3d/cannon-a.jpg" alt="공주 하늘에서 별과 비둘기 사이를 나는 화면"></div>
+<div class="info"><h2>지각 대포</h2><p>1교시 3분 전, 아직 자는 크눙이를 침대째 새총으로 쏘는 게임입니다. 학교를 지나쳐 금강을 건너고, 잘하면 대천 앞바다까지 날아갑니다.</p>
+<span class="play soon">공개 준비 중</span>
+<dl><dt>장르</dt><dd>멀리 날아가기</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>쏘기</dt><dd>왼쪽 아래로 당겼다 놓기 (컴퓨터는 스페이스)</dd><dt>날기</dt><dd>꾹 누르고 위아래로 끌기 (컴퓨터는 ↑, ↓)</dd><dt>높이 튀기</dt><dd>땅에 닿기 직전에 손 떼기</dd></dl></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="공주 하늘에서 별과 비둘기 사이를 나는 화면 크게 보기"><img src="images/3d/cannon-a.jpg" alt="공주 하늘에서 별과 비둘기 사이를 나는 화면"></button><button type="button" aria-pressed="false" aria-label="벚꽃 핀 언덕 앞에서 침대를 새총에 걸어 둔 화면 크게 보기"><img src="images/3d/cannon-b.jpg" alt="벚꽃 핀 언덕 앞에서 침대를 새총에 걸어 둔 화면"></button><button type="button" aria-pressed="false" aria-label="침대가 막 출발한 화면 크게 보기"><img src="images/3d/cannon-c.jpg" alt="침대가 막 출발한 화면"></button><button type="button" aria-pressed="false" aria-label="학교 앞 상가 위를 지나가는 화면 크게 보기"><img src="images/3d/cannon-d.jpg" alt="학교 앞 상가 위를 지나가는 화면"></button><button type="button" aria-pressed="false" aria-label="타조를 밟고 다시 튀어 오른 화면 크게 보기"><img src="images/3d/cannon-e.jpg" alt="타조를 밟고 다시 튀어 오른 화면"></button></div>
+</div>
+
+</article>
+<article class="game" id="g-sky" hidden><div class="scene" style="background-image:url(images/3d/sky.jpg)"></div>
+<a class="back" href="#home">← 게임 목록</a>
+<div class="cols">
+<div class="view"><img class="big" src="images/3d/sky-a.jpg" alt="구름 위에 떠 있는 대학본부 앞에 선 화면"></div>
+<div class="info"><h2>다 와 가요</h2><p>배달지는 하늘 1000m, 배달비는 3,000원. 밤 11시에 대학본부 앞을 떠나 하늘에 떠 있는 소파와 세탁기를 밟으며 손님 집까지 올라가는 게임입니다.</p>
+<span class="play soon">공개 준비 중</span>
+<dl><dt>장르</dt><dd>뛰어오르기</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>둘러보기</dt><dd>화면 밀기 (컴퓨터는 마우스 움직이기)</dd><dt>점프</dt><dd>버튼을 꾹 눌렀다 놓기 (컴퓨터는 마우스나 스페이스)</dd><dt>이어하기</dt><dd>120m마다 나오는 쉬는 곳부터</dd></dl></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="구름 위에 떠 있는 대학본부 앞에 선 화면 크게 보기"><img src="images/3d/sky-a.jpg" alt="구름 위에 떠 있는 대학본부 앞에 선 화면"></button><button type="button" aria-pressed="false" aria-label="하늘에 떠 있는 학교 정문 앞에 선 화면 크게 보기"><img src="images/3d/sky-b.jpg" alt="하늘에 떠 있는 학교 정문 앞에 선 화면"></button><button type="button" aria-pressed="false" aria-label="불 켜진 학교 위로 뛰어오르는 화면 크게 보기"><img src="images/3d/sky-c.jpg" alt="불 켜진 학교 위로 뛰어오르는 화면"></button><button type="button" aria-pressed="false" aria-label="구름 위 야외 영화관 앞에 선 화면 크게 보기"><img src="images/3d/sky-d.jpg" alt="구름 위 야외 영화관 앞에 선 화면"></button><button type="button" aria-pressed="false" aria-label="우주에 떠 있는 공산성 금서루 앞에 선 화면 크게 보기"><img src="images/3d/sky-e.jpg" alt="우주에 떠 있는 공산성 금서루 앞에 선 화면"></button></div>
+</div>
+
+</article>
+<article class="game" id="g-goma" hidden><div class="scene" style="background-image:url(images/3d/goma.jpg)"></div>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
 <div class="view" id="view"><video class="clip" src="images/goma/play-sound.mp4" poster="images/goma/play.jpg" loop playsinline controls preload="none" aria-label="고마 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
@@ -160,7 +155,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 </article>
 
 <!-- 게임을 고쳐 다시 올려도 주소는 그대로 -->
-<article class="game" id="g-delivery" hidden>
+<article class="game" id="g-delivery" hidden><div class="scene" style="background-image:url(images/3d/delivery.jpg)"></div>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
 <div class="view"><video class="clip" src="images/sikgi-play.mp4" poster="images/sikgi-play.jpg" loop playsinline controls preload="none" aria-label="식기 전에 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
@@ -175,7 +170,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 </div>
 </article>
 
-<article class="game" id="g-ghost" hidden>
+<article class="game" id="g-ghost" hidden><div class="scene" style="background-image:url(images/3d/ghost.jpg)"></div>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
 <div class="view"><video class="clip" src="images/ghost-play.mp4" poster="images/ghost-play.jpg" loop playsinline controls preload="none" aria-label="사이렌 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
@@ -190,70 +185,55 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 </div>
 </article>
 
-<article class="game" id="g-merge" hidden>
+<article class="game" id="g-merge" hidden><div class="scene" style="background-image:url(images/3d/merge.jpg)"></div>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view"><video class="clip" src="images/merge-play.mp4" poster="images/merge-play.jpg" loop playsinline controls preload="none" aria-label="공주대 합치기 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
-<div class="info"><h2>공주대 합치기</h2><p>같은 공주대 건물끼리 부딪치면 합쳐져서 더 큰 건물이 됩니다. 통이 가득 차기 전에 대학본부까지 키우고, 개인 랭킹과 과별 랭킹에 기록을 남겨 보세요.</p>
+<div class="view"><video class="clip" src="images/3d/merge-play.mp4" poster="images/3d/merge-play.jpg" loop playsinline controls preload="none" aria-label="증축 공사 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
+<div class="info"><h2>증축 공사</h2><p>같은 공주대 건물끼리 부딪치면 합쳐져서 더 큰 건물이 됩니다. 통이 가득 차기 전에 대학본부까지 키우고, 개인 랭킹과 과별 랭킹에 기록을 남겨 보세요.</p>
 <a class="play" href="https://warr.kongniverse.workers.dev/">게임 실행</a>
 <dl><dt>장르</dt><dd>퍼즐</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>건물 놓기</dt><dd>좌우로 끌어 자리를 잡고 손을 떼기 (컴퓨터는 마우스로 클릭)</dd><dt>랭킹</dt><dd>처음에 과를 고르면 자동으로 기록</dd></dl></div>
-<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/merge-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
-<button type="button" aria-pressed="false" aria-label="7콤보로 사범관을 처음 지은 화면 크게 보기"><img src="images/merge-build.jpg" alt="7콤보로 사범관을 처음 지은 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="건물들이 연달아 합쳐지는 화면 크게 보기"><img src="images/merge-combo.jpg" alt="건물들이 연달아 합쳐지는 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="8콤보로 대학본부를 지은 화면 크게 보기"><img src="images/merge-hq.jpg" alt="8콤보로 대학본부를 지은 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/merge-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/3d/merge-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="6콤보로 중앙도서관을 처음 지은 화면 크게 보기"><img src="images/3d/merge-build.jpg" alt="6콤보로 중앙도서관을 처음 지은 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="건물들이 연달아 합쳐지는 화면 크게 보기"><img src="images/3d/merge-combo.jpg" alt="건물들이 연달아 합쳐지는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="11콤보로 대학본부를 지은 화면 크게 보기"><img src="images/3d/merge-hq.jpg" alt="11콤보로 대학본부를 지은 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/3d/merge-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
 </div>
 <section class="ranks" data-rank="merge" aria-label="랭킹"></section>
 </article>
 
-<article class="game" id="g-stack" hidden>
+<article class="game" id="g-stack" hidden><div class="scene" style="background-image:url(images/3d/stack.jpg)"></div>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view"><video class="clip" src="images/stack-play.mp4" poster="images/stack-play.jpg" loop playsinline controls preload="none" aria-label="공주대 쌓기 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
-<div class="info"><h2>공주대 쌓기</h2><p>공주대 건물을 하나씩 떨어뜨려 높이 쌓아 올리는 게임입니다. 무너지지 않게 어디까지 쌓을 수 있는지 도전하고, 개인 랭킹과 과별 랭킹에 기록을 남겨 보세요.</p>
+<div class="view"><video class="clip" src="images/3d/stack-play.mp4" poster="images/3d/stack-play.jpg" loop playsinline controls preload="none" aria-label="옥상 위 옥상 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
+<div class="info"><h2>옥상 위 옥상</h2><p>공주대 건물을 하나씩 떨어뜨려 높이 쌓아 올리는 게임입니다. 무너지지 않게 어디까지 쌓을 수 있는지 도전하고, 개인 랭킹과 과별 랭킹에 기록을 남겨 보세요.</p>
 <a class="play" href="https://stack.kongniverse.workers.dev/">게임 실행</a>
 <dl><dt>장르</dt><dd>쌓기</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>건물 놓기</dt><dd>화면 아무 데나 누르기 (컴퓨터는 스페이스 바도)</dd><dt>랭킹</dt><dd>처음에 과를 고르면 자동으로 기록</dd></dl></div>
-<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/stack-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
-<button type="button" aria-pressed="false" aria-label="낮 하늘 아래 공주대 건물 네 채를 쌓은 화면 크게 보기"><img src="images/stack-day.jpg" alt="낮 하늘 아래 공주대 건물 네 채를 쌓은 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="불 켜진 건물을 26층까지 쌓은 밤 화면 크게 보기"><img src="images/stack-night.jpg" alt="불 켜진 건물을 26층까지 쌓은 밤 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="지구가 내려다보이는 우주에서 완벽하게 쌓은 화면 크게 보기"><img src="images/stack-space.jpg" alt="지구가 내려다보이는 우주에서 완벽하게 쌓은 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/stack-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/3d/stack-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="낮 하늘 아래 공주대 건물 네 채를 쌓은 화면 크게 보기"><img src="images/3d/stack-day.jpg" alt="낮 하늘 아래 공주대 건물 네 채를 쌓은 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="불 켜진 건물을 13층까지 쌓은 밤 화면 크게 보기"><img src="images/3d/stack-night.jpg" alt="불 켜진 건물을 13층까지 쌓은 밤 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="빗나간 건물이 떨어지는 화면 크게 보기"><img src="images/3d/stack-fall.jpg" alt="빗나간 건물이 떨어지는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="시작할 때 단과대와 과를 고르는 화면 크게 보기"><img src="images/3d/stack-dept.jpg" alt="시작할 때 단과대와 과를 고르는 화면" loading="lazy"></button></div>
 </div>
 <section class="ranks" data-rank="stack" aria-label="랭킹"></section>
 </article>
 
-<article class="game" id="g-bam" hidden>
+<article class="game" id="g-bam" hidden><div class="scene" style="background-image:url(images/3d/bam.jpg)"></div>
 <a class="back" href="#home">← 게임 목록</a>
 <div class="cols">
-<div class="view"><video class="clip" src="images/bam-play.mp4" poster="images/bam-play.jpg" loop playsinline controls preload="none" aria-label="공주 알밤 지키기 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
-<div class="info"><h2>공주 알밤 지키기</h2><p>시험 전날 밤, 둘이서 쟁반의 양 끝을 하나씩 들고 졸린 공주 알밤을 지키는 게임입니다. 알밤이 이불에 빠져 잠들지 않게 아침까지 버티고, 팀 랭킹에 기록을 남겨 보세요.</p>
+<div class="view"><video class="clip" src="images/3d/bam-play.mp4" poster="images/3d/bam-play.jpg" loop playsinline controls preload="none" aria-label="밤새는 밤 플레이 영상"></video><img class="big" alt="" hidden><button type="button" class="sound" hidden>소리 켜기</button></div>
+<div class="info"><h2>밤새는 밤</h2><p>시험 전날 밤, 둘이서 쟁반의 양 끝을 하나씩 들고 졸린 공주 알밤을 지키는 게임입니다. 알밤이 이불에 빠져 잠들지 않게 아침까지 버티고, 팀 랭킹에 기록을 남겨 보세요.</p>
 <a class="play" href="https://bamsaem.kongniverse.workers.dev/">게임 실행</a>
 <dl><dt>장르</dt><dd>2인 협동</dd><dt>기기</dt><dd>휴대폰, 컴퓨터</dd><dt>같이 하기</dt><dd>한 폰으로 둘이, 또는 초대 링크로 각자 폰에서</dd><dt>쟁반 들기</dt><dd>화면을 위아래로 밀기 (컴퓨터는 W, S와 ↑, ↓)</dd><dt>랭킹</dt><dd>끝나고 팀 이름을 써서 올리기</dd></dl></div>
-<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/bam-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
-<button type="button" aria-pressed="false" aria-label="달 뜬 밤하늘에서 이불 사이로 알밤을 나르는 화면 크게 보기"><img src="images/bam-night.jpg" alt="달 뜬 밤하늘에서 이불 사이로 알밤을 나르는 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="새벽 4시, 은행나무 위로 올라가는 화면 크게 보기"><img src="images/bam-dawn.jpg" alt="새벽 4시, 은행나무 위로 올라가는 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="아침 9시 시험장에 도착한 화면 크게 보기"><img src="images/bam-arrive.jpg" alt="아침 9시 시험장에 도착한 화면" loading="lazy"></button>
-<button type="button" aria-pressed="false" aria-label="새벽 5시 24분까지 버틴 결과 화면 크게 보기"><img src="images/bam-result.jpg" alt="새벽 5시 24분까지 버틴 결과 화면" loading="lazy"></button></div>
+<div class="shots"><button type="button" aria-pressed="true" aria-label="플레이 영상 보기" data-video><img src="images/3d/bam-play.jpg" alt=""><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0b1130" opacity=".8"/><path d="M11 8l12 7-12 7z" fill="#ffd479"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="불 켜진 공산성 위에서 이불 사이로 알밤을 나르는 화면 크게 보기"><img src="images/3d/bam-night.jpg" alt="불 켜진 공산성 위에서 이불 사이로 알밤을 나르는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="새벽 4시, 은행나무 길 위로 올라가는 화면 크게 보기"><img src="images/3d/bam-dawn.jpg" alt="새벽 4시, 은행나무 길 위로 올라가는 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="아침 9시 시험장에 도착한 화면 크게 보기"><img src="images/3d/bam-arrive.jpg" alt="아침 9시 시험장에 도착한 화면" loading="lazy"></button>
+<button type="button" aria-pressed="false" aria-label="새벽 5시 24분까지 버틴 결과 화면 크게 보기"><img src="images/3d/bam-result.jpg" alt="새벽 5시 24분까지 버틴 결과 화면" loading="lazy"></button></div>
 </div>
 <section class="ranks" data-rank="bam" aria-label="랭킹"></section>
 </article>
 
 <!-- 바로가기 만드는 법: kongniverse26.github.io/#shortcut -->
-<style>
-.how{max-width:680px}.how h2{font-size:32px;line-height:1.25;margin:4px 0 8px}
-.how details{margin-top:14px;background:#1b2552;border-radius:6px}
-.how summary{display:flex;align-items:center;min-height:56px;padding:8px 20px;color:var(--lamp);font-size:20px;font-weight:700;cursor:pointer;list-style:none}.how summary::-webkit-details-marker{display:none}
-.how summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400}.how details[open] summary::after{content:"\2212"}
-.how summary:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
-.how ol{margin:0;padding:0 20px 18px 44px}.how li{padding:5px 0}.how li::marker{color:var(--lamp)}
-.how b{color:#fff}.how li svg{width:21px;height:21px;vertical-align:-4px;fill:none;stroke:var(--lamp);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pic{display:flex;align-items:center;gap:8px;margin:8px 0}.pic i{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px;border-radius:10px;background:#eef1f8;color:#111a3e;font-style:normal;font-weight:700;line-height:1.2}.pic em{font-style:normal}.pic .wide{flex:1;justify-content:space-between}.pic .blue{background:#0a6cff;color:#fff}.how .pic svg{width:21px;height:21px;vertical-align:0;stroke:#111a3e}
-.out .play:disabled{background:#26336a;color:var(--soft)}
-.out{margin-top:18px;padding:16px 20px 18px;border:1px solid var(--lamp);border-radius:6px}
-.out .play{width:100%;margin:12px 0 0;min-height:52px;border:0;font-family:inherit;cursor:pointer}
-#outcopy{width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--lamp);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
-#outmsg{color:var(--soft);font-size:15px;overflow-wrap:anywhere;user-select:text}#outmsg:not(:empty){margin-top:10px}
-</style>
 <article class="game how" id="g-shortcut" hidden>
 <a class="back" href="#home">← 게임 목록</a>
 <h2 id="addtitle">공니버스 홈 화면에 추가</h2>
@@ -279,10 +259,6 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
 <li>주소 <b>왼쪽의 작은 아이콘</b>을 바탕화면으로 끌어다 놓기</li></ol></details>
 </article>
 
-<style>
-.end{background:#080d26;text-align:center;padding:20px 20px 24px}
-.end a{display:inline-flex;align-items:center;min-height:52px;padding:4px 32px;background:var(--lamp);color:#111a3e;text-decoration:none;font-size:21px;border-radius:3px}.end a:hover{background:#fff}
-</style>
 <footer class="end" hidden><a class="en" id="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></footer>
 
 <script>
@@ -300,7 +276,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
   // 소리와 함께 재생. 브라우저가 막으면(링크로 바로 들어왔을 때 등) 소리 없이 재생하고 [소리 켜기] 단추를 보여 줌
   const clips = new Map();
   for (const g of games) {
-    const clip = g.querySelector('.clip'); if (!clip) continue;
+    const clip = g.querySelector('.clip');
+    if (!clip) { const big = g.querySelector('.big'), all = [...g.querySelectorAll('.shots button')]; for (const t of all) t.addEventListener('click', () => { for (const o of all) o.setAttribute('aria-pressed', o === t); const i = t.querySelector('img'); big.src = i.src; big.alt = i.alt; }); continue; }
     const big = g.querySelector('.big'), sound = g.querySelector('.sound'), thumbs = [...g.querySelectorAll('.shots button')];
     clip.volume = .6;
     const play = () => clip.play().catch((e) => {
@@ -465,10 +442,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
         for (const [id, b] of tabs) b.setAttribute('aria-pressed', id === tab);
         if (!data) {
           const text = busy ? '순위를 불러오는 중…' : '순위를 불러오지 못했어요';
-          card.replaceChildren(el('li', text, 'say')); boards.replaceChildren(el('p', busy ? text : text + '. 잠시 뒤에 다시 열어 주세요')); return;
+          card?.replaceChildren(el('li', text, 'say')); boards.replaceChildren(el('p', busy ? text : text + '. 잠시 뒤에 다시 열어 주세요')); return;
         }
         const top = data.week.people.slice(0, 3);
-        card.replaceChildren(...(top.length ? top.map((x, i) => { const li = el('li'); li.append(el('i', i + 1 + '등'), el('b', x.name), el('span', g.value(x.best, true))); return li; }) : [el('li', '이번 주 첫 1등이 되어 보세요!', 'say')]));
+        card?.replaceChildren(...(top.length ? top.map((x, i) => { const li = el('li'); li.append(el('i', i + 1 + '등'), el('b', x.name), el('span', g.value(x.best, true))); return li; }) : [el('li', '이번 주 첫 1등이 되어 보세요!', 'say')]));
         boards.replaceChildren(board('week', '주간 랭킹'), board('all', '역대 랭킹'));
       };
       const load = async () => {
@@ -485,19 +462,6 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;f
       addEventListener('hashchange', () => { if (!location.hash || location.hash === '#home' || location.hash === '#' + key) load(); });
     }
   }
-  // 별: 처음에 뿌려 두고, 하늘을 누르면 하나씩 더
-  const sky = document.getElementById('sky'), stars = document.getElementById('stars');
-  const star = (x, y, r, o) => {
-    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    for (const [k, v] of Object.entries({ cx: x, cy: y, r, opacity: o })) c.setAttribute(k, v);
-    stars.append(c);
-  };
-  let n = 11; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < 170; i++) { const y = 236 + rnd() * 200; star(rnd() * 1200, y, .6 + rnd() * 1.5, (1 - y / 560) * (.4 + rnd() * .6)); }
-  sky.addEventListener('click', (e) => {
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(sky.getScreenCTM().inverse());
-    if (p.y < 440) star(p.x, p.y, 3 + Math.random() * 2, 1);
-  });
 }
 </script>
 <script async src="/stats.js"></script>
