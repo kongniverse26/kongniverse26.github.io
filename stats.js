@@ -7,14 +7,14 @@
    · 챕터를 하는 동안은 게임의 값을 '읽기만' 해서 몇 챕터 · 몇 웨이브 · 이겼는지 졌는지 · 진지 수 · 화면 빠르기(fps)를 같이 보냄. 게임의 값은 하나도 바꾸지 않음
    · 홈 화면에 설치한 앱으로 열면 들어온 곳을 app 으로 적음. 설치한 앱은 주소창이 없으니
      시작 화면 오른쪽 아래 버전 글자를 3초 안에 5번 누르면 그 기기를 세지 않음 (다시 5번 = 되돌림) */
-/* · 다른 게임(식기 전에 · 공주대 쌓기 · 공주 알밤 지키기 · 공주대 합치기 · 사이렌)은 <script async src="stats.js" data-g="sikgi"></script> 처럼 이름을 붙여 넣고,
-     게임이 window.STATS = { play: 시작했나, at: 'home'·'story'·'free'·'play'·'solo'·'duo', n: 어디까지 갔나, m: 한 횟수 } 를 채워 두면 읽어 감 */
+/* · 다른 게임(식기 전에 · 공주대 쌓기 · 공주 알밤 지키기 · 공주대 합치기 · 사이렌 · 다 와 가요)은 <script async src="stats.js" data-g="sikgi"></script> 처럼 이름을 붙여 넣고,
+     게임이 window.STATS = { play: 시작했나, at: 'home'·'story'·'free'·'play'·'solo'·'duo', n: 어디까지 갔나, m: 한 횟수, w: 랭킹에서 고른 소속(1 공주대생 · 2 공주 사람 · 3 다른 지역 · 0 안 고름) } 를 채워 두면 읽어 감 */
 (function () {
   'use strict';
   try {
     var API = 'https://goma-stats.kongniverse.workers.dev';   // 통계 서버 주소 — 비우면 아무것도 안 함
     var GAME = 'https://goma.kongniverse.workers.dev';        // 게임(정식판) 주소
-    var ALSO = ['https://sikgi.kongniverse.workers.dev', 'https://stack.kongniverse.workers.dev', 'https://bamsaem.kongniverse.workers.dev', 'https://warr.kongniverse.workers.dev', 'https://siren.kongniverse.workers.dev'];   // 고마 말고 다른 게임들
+    var ALSO = ['https://sikgi.kongniverse.workers.dev', 'https://stack.kongniverse.workers.dev', 'https://bamsaem.kongniverse.workers.dev', 'https://warr.kongniverse.workers.dev', 'https://siren.kongniverse.workers.dev', 'https://gongju-up.kongniverse.workers.dev'];   // 고마 말고 다른 게임들
     if (window.STATS_TEST_ALSO) ALSO = window.STATS_TEST_ALSO;
     var me = document.currentScript, G2 = me && me.getAttribute('data-g') || '';   // 다른 게임이면 그 이름, 사이트와 고마는 빈칸
     if (window.STATS_TEST_API) API = window.STATS_TEST_API;
@@ -162,7 +162,7 @@
         S.setItem('stats_s', JSON.stringify(v));
         if (off) return;
         var o = { id: v.id, vid: vid, src: v.src, dev: dev, game: v.game, sec: Math.round(v.sec), fight: Math.round(v.fight), ua: ua };
-        if (G2) { var X = window.STATS || {}; o.g = G2; o.at = pos; o.cl = X.n | 0; o.hd = X.m | 0; }
+        if (G2) { var X = window.STATS || {}; o.g = G2; o.at = pos; o.cl = X.n | 0; o.hd = X.m | 0; o.w = X.w | 0; }
         else if (game) { o.at = pos; o.cl = num('kongju_defense_cleared'); o.hd = hardN(); }
         if (run) o.run = { id: run.id, ch: run.ch, mode: run.mode, st: run.st, wave: run.wave, waves: run.waves, res: run.res, sec: Math.round(run.sec), hp: run.hp, kills: run.kills, gold: run.gold, tw: run.tw, tws: run.tws, sk: run.sk, fps: run.ft > 5 ? Math.round(run.fn / run.ft) : 0, load: run.load };
         var body = JSON.stringify(o);
@@ -185,7 +185,7 @@
     // 챕터에 들어감 · 시작함 · 웨이브가 바뀜 · 끝남 → 그때 바로 한 번 보냄 (그 밖에는 1분마다)
     function watchRun(live) {
       if (!game) return false;
-      if (G2) { var X = window.STATS || {}; pos = X.at || ''; if (sig === pos + '|' + X.n + '|' + X.m) return false; sig = pos + '|' + X.n + '|' + X.m; return true; }
+      if (G2) { var X = window.STATS || {}; pos = X.at || ''; var s2 = pos + '|' + X.n + '|' + X.m + '|' + X.w; if (sig === s2) return false; sig = s2; return true; }
       look(step, live);
       var s = pos + (run ? '|' + run.id + '|' + run.st + '|' + run.wave + '|' + run.res + '|' + (run.load ? 1 : 0) : '');
       if (s === sig) return false;
